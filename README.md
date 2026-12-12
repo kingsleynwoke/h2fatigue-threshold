@@ -1,6 +1,6 @@
 # h2fatigue-threshold
 
-Computational companion to **Fatigue thresholds and prior loading in phase-field models of crack growth in hydrogen**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
+Computational companion to **Fatigue history after a switch from air to hydrogen in phase-field models of fracture**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
 
 ## Reproduce the article
 
@@ -13,15 +13,47 @@ python -m pip install -r requirements-replay.txt
 python -m pip install --no-deps -e .
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m analysis.reproduce
+python -m analysis.switch_summary
+python -m analysis.switch_figure
 python -m pytest -q -rs
 ~~~
 
-The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates five vector figures. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
+The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates the five original vector figures. The switch commands check the new fields and draw the sixth figure from the exposure sweep. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
+
+## Testing how a threshold change affects past cycles
+
+F is fixed, I weights each increment at the threshold in force when it occurred and R applies the current threshold to the entire history. These correspond to **fixed**, **increment** and **current** in the scripts. The new implementation is in the analysis folder. It deliberately leaves the packaged solver unchanged. The one-cycle driver uses the same mechanics, state variables, peak staggering, transport and fatigue degradation. Both the old and new implementations are checked against the baseline movement and number of passes for F and R. Only F and R have older trajectories. The I calculation ends after one cycle.
+
+The quick check above reads the supplied fields. To rerun all seven cycles and the sweep, start from a clean working copy. These commands overwrite their own outputs. The retrospective coupled case can take considerably longer than the other six.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m analysis.exposure
+python -m analysis.switch fixed 4
+for n in 4 8 16 32 64
+do
+  python -m analysis.switch increment "$n"
+done
+python -m analysis.switch current 4
+python -m analysis.switch_summary
+python -m analysis.switch_figure
+python -m pytest -q tests/test_switch.py
+~~~
+
+Each run starts from the same saved state at cycle 20,387. The peak update precedes commitment of the peak increment. The step uses the concentration present at its start. The step after peak does not update damage. The first cycle has no jump. The input state already has unit normalised concentration. This procedure idealises the change of environment. It does not simulate gas filling or a charging transient from zero.
+
+Files in results/switch use lengths in micrometres. For each run, the mechanics CSV records all equilibrium calls, including the final one after the peak iteration converges. The other per-run CSV records the two measures and the integrated unweighted history increment in newtons. NPZ files hold the position array, ligament indices, nodal damage before and after the cycle, peak hydrostatic stress, normalised pre-peak concentration, quadrature-point energy fractions, dimensionless peak coefficients and pre-peak unweighted increments in units of the air threshold. These fields support auditing. They omit the full plastic state required for another restart.
+
+The summary routine independently recomputes 91 pairs of crossings per field and the ligament integral from the same first 31 nodes. For four steps it also reconstructs the three resistance fields from the first increment. The edge level is the highest minimum damage along any mesh-edge path from the crack face to the last ligament node above 0.95. A level above 0.95 certifies a path. A face maximum below 0.95 excludes all such connections in the continuous finite-element field. The auxiliary cell level allows diagonal shortcuts and cannot be used alone as evidence of connection. No claim follows about an actual fracture surface.
+
+The uniform exposure sweep contains 90 fractions, two distinct coefficient fields per fraction and two solution methods. At zero new loading I is identical to F. The constrained residual column gives the active-set check for the paired constrained solution on both rows. The contour map uses ten subdivisions per element direction with bilinear interpolation of both geometry and damage. All measurements use the original fields.
 
 ## Where each result comes from
 
 | Article | Inputs and routines | Outputs under results/ |
 | --- | --- | --- |
+| Exposure and continuity | analysis/exposure.py, analysis/connectivity.py, analysis/switch_figure.py | switch/exposure.csv, figures/switch.pdf |
+| Resumed loading | analysis/switch.py and analysis/switch_summary.py | switch/summary.csv, switch/cutoffs.csv, individual fields and traces |
 | Local matching | analysis/core.py and h2fatigue/fatigue.py | figures/matching.pdf |
 | Material inputs | cases/x65/*.json, h2fatigue/models/boundary_layer/model.py | coverage.csv |
 | Energy distribution and projected damage | analysis/core.py, air checkpoint | weights.csv, frozen.csv, figures/checkpoint.pdf |
