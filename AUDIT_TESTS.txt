@@ -1,0 +1,21 @@
+Paper 2. Air checkpoint audit, Python 3.12 with a C++17 compiler.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+python -m analysis.air_audit
+python -m pytest -q -rs --tb=short
+......................sss............................................... [ 63%]
+.........................................                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_gradient_flow.py:17: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [1] tests/test_gradient_flow_mesh.py:8: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [2] tests/test_boundary_layer.py:60: slow; set H2F_SLOW=1
+SKIPPED [1] tests/test_boundary_layer.py:77: slow; set H2F_SLOW=1
+110 passed, 5 skipped in 45.10s
+
+Two optional gradient-flow test modules require DOLFINx. The three
+opt-in boundary-layer comparisons passed in the older release recorded
+in HISTORY_TESTS.txt. They were not repeated or counted in this run.
+
+Both prescribed air schedules ran to cycle 20,387 and were followed by
+six first-cycle calculations in total. The archived air state could not be
+reproduced from its cycle indices. See AIR_REPLAY.md for the discrepancy.
+The default suite checks the resulting files and the schedule audit.

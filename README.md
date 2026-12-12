@@ -2,9 +2,13 @@
 
 Computational companion to **Fatigue history after a switch from air to hydrogen in phase-field models of fracture**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
 
+## Air checkpoint audit
+
+See [AIR_REPLAY.md](AIR_REPLAY.md) for two replays of the archived cycle sequence. AUDIT_TESTS.txt records the default test suite on this version.
+
 ## Matched numerical study
 
-The current revision adds twelve matched long histories, one run without skipped cycles through its first burst and fifteen switches from five independently prepared air states. The [refinement guide](REFINEMENT.md) explains the records, exact rerun commands and the difference between the fresh and archived air trajectories. See REFINEMENT_TESTS.txt for the tests run on this release.
+The current revision adds twelve matched long histories, one run without skipped cycles through its first burst and fifteen switches from five independently prepared air states. The [refinement guide](REFINEMENT.md) explains the records, exact rerun commands and the difference between the fresh and archived air trajectories. REFINEMENT_TESTS.txt records the previous refinement release.
 
 ## Reproduce the article
 
@@ -20,6 +24,7 @@ python -m analysis.reproduce
 python -m analysis.switch_summary
 python -m analysis.switch_figure
 python -m analysis.grid_summary
+python -m analysis.air_audit
 python -m analysis.grid_plot
 python -m pytest -q -rs
 ~~~

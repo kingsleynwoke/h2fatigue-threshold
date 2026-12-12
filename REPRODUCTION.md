@@ -2,7 +2,7 @@
 
 ## Matched histories and first-cycle switches
 
-See REFINEMENT.md for the comparisons using newly prepared air and hydrogen histories, archived field checks and the no-jump calculation. The results are in results/grid. REFINEMENT_TESTS.txt records the default test run. The sections below document the original comparisons retained in this revision.
+See REFINEMENT.md for the comparisons using newly prepared air and hydrogen histories, archived field checks and the no-jump calculation. The results are in results/grid. REFINEMENT_TESTS.txt records the previous default test run. See AUDIT_TESTS.txt for this version. The sections below document the original comparisons retained in this revision.
 
 ## Switch experiment with the archived air state
 

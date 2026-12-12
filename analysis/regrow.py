@@ -88,7 +88,7 @@ def export_state(label):
         np.savez_compressed(output / (label + ".npz"), **dict(data))
 
 
-def switch(label, mode, s):
+def switch(label, mode, s, output=SW):
     m = model("R_" + label)
     n = m.n_inc
     m.opt["staggered_max_passes"] = 800
@@ -144,7 +144,7 @@ def switch(label, mode, s):
     assert abs(tip(p, d0[ix], 0.95) - a0 * 1000) < 1.0e-7
     tag = label + "_" + mode
     np.savez_compressed(
-        SW / (tag + ".npz"),
+        output / (tag + ".npz"),
         d=s.d,
         d0=d0,
         ligament=ix,
@@ -169,7 +169,7 @@ def switch(label, mode, s):
         extensions=m.extra,
         **connection(m, s.d),
     )
-    with (SW / (tag + ".csv")).open("w", newline="") as f:
+    with (output / (tag + ".csv")).open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=row, lineterminator="\n")
         writer.writeheader()
         writer.writerow(row)
