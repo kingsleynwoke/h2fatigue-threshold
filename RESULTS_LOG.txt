@@ -1,5 +1,5 @@
-..................sss................................................... [ 86%]
-...........                                                              [100%]
+..................sss................................................... [ 81%]
+................                                                         [100%]
 =============================== warnings summary ===============================
 ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
   /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
@@ -14,4 +14,30 @@ SKIPPED [1] tests/test_gradient_flow.py:17: could not import 'dolfinx': No modul
 SKIPPED [1] tests/test_gradient_flow_mesh.py:8: could not import 'dolfinx': No module named 'dolfinx'
 SKIPPED [2] tests/test_boundary_layer.py:60: slow; set H2F_SLOW=1
 SKIPPED [1] tests/test_boundary_layer.py:77: slow; set H2F_SLOW=1
-80 passed, 5 skipped, 1 warning in 27.69s
+85 passed, 5 skipped, 1 warning in 29.64s
+
+Separate opt-in test of original and packaged air solvers
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 23.88s
+
+Separate opt-in comparisons from the saved air state
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 1360.38s (0:22:40)
