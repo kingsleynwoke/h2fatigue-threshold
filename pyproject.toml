@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h2fatigue"
+version = "0.2.0"
+description = "Phase field simulation of hydrogen-assisted fatigue crack growth in pipeline steels"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kingsley Chimezie Nwokebirinwa" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "h5py>=3.8",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+# The gradient-flow model also needs FEniCSx (dolfinx). It is not installed through pip:
+# in Colab it comes from FEM on Colab (notebooks/0_setup.ipynb), locally from conda-forge.
+
+[project.scripts]
+h2fatigue = "h2fatigue.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["h2fatigue*"]
+
+[tool.setuptools.package-data]
+h2fatigue = ["data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/legacy"]

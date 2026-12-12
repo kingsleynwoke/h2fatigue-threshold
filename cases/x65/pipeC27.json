@@ -1,0 +1,61 @@
+{
+  "name": "pipeC27",
+  "model": "boundary_layer",
+  "material": {
+    "youngs_modulus": 210000.0,
+    "poisson_ratio": 0.3,
+    "yield_stress": 448.0,
+    "hardening_modulus": 2000.0,
+    "fracture_energy": 173.0,
+    "length_scale": 0.02,
+    "residual_stiffness": 1e-07
+  },
+  "hydrogen": {
+    "enabled": true,
+    "pressure": 10.0,
+    "h2_fraction": 1.0,
+    "temperature": 293.0,
+    "binding_energy": 60000.0,
+    "chi": 0.89,
+    "concentration": 0.00711,
+    "diffusivity": 0.0127,
+    "partial_molar_volume": 2000.0
+  },
+  "fatigue": {
+    "zeta": 1,
+    "threshold": null
+  },
+  "loading": {
+    "kind": "K",
+    "maximum": 37.55,
+    "ratio": 0.279,
+    "period": null,
+    "cycles": 10000000.0,
+    "ramp_first": true,
+    "hold": false
+  },
+  "stepping": {
+    "steps_per_cycle_min": 4,
+    "grow": 1.2,
+    "shrink": 0.8,
+    "few_iterations": 3,
+    "many_iterations": 5
+  },
+  "mesh": {
+    "h_over_ell": 0.5,
+    "band": 0.6
+  },
+  "output": {
+    "folder": "runs",
+    "state_every_cycles": 0.0,
+    "checkpoint_every_steps": 20,
+    "record_every_steps": 1
+  },
+  "model_options": {
+    "fbar": 0.037,
+    "cycle_jump_delta": 0.05,
+    "crack_stop": 0.45,
+    "start_from": "data:x65/precrack_air_dK10.npz",
+    "abar_scale": 0.03648
+  }
+}

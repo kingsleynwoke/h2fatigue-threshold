@@ -1,0 +1,68 @@
+# h2fatigue-threshold
+
+Computational companion to **Fatigue thresholds and prior loading in phase-field models of crack growth in hydrogen**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
+
+## Reproduce the article
+
+Run these commands from the repository root with CPython 3.12. The console commands assume a POSIX shell. On Windows, use the Python executable in the virtual environment in place of the activation command.
+
+~~~sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-replay.txt
+python -m pip install --no-deps -e .
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m analysis.reproduce
+python -m pytest -q -rs
+~~~
+
+The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates four vector figures. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
+
+## Where each result comes from
+
+| Article | Inputs and routines | Outputs under results/ |
+| --- | --- | --- |
+| Local matching | analysis/core.py and h2fatigue/fatigue.py | figures/matching.pdf |
+| Material inputs | cases/x65/*.json, h2fatigue/models/boundary_layer/model.py | coverage.csv |
+| Energy distribution and projected damage | analysis/core.py, air checkpoint | weights.csv, frozen.csv, figures/checkpoint.pdf |
+| Error bound before projection | analysis/bound.py | bound.csv |
+| Coupled restart | analysis/one_cycle.py and analysis/record_first.py | one_cycle/ |
+| Burst positions and waiting times | data/air10_ref.csv, data/x65_rerun/*.csv | events.csv, figures/histories.pdf |
+| First passages and sensitivity | analysis/reproduce.py | passages.csv, ratios.csv, windows.csv, figures/targets.pdf |
+| Additional zero-history checks | cases/controls/*.json | first_event/ |
+
+In the output CSV files, lengths are in mm except columns marked um. Cycles count from the indicated starting state. A blank comparison or NaN means the trace did not reach that position. The window statistic integrates the first-passage staircase exactly. The plotted targets spaced one micrometre apart are separate from that quadrature.
+
+## New calculations
+
+To replay a single complete cycle from the stored state, use any subset of the following names. Each run writes a CSV in results/one_cycle. Omit the names to run them all. The default CLI run schedules can be long, especially if history is retained.
+
+~~~sh
+python -m analysis.one_cycle air10 satT satC match0 match1 retain0 retain1
+~~~
+
+- air10, satT and satC repeat the archived initialisation with air, the fixed threshold and the scaled threshold.
+- match0 and match1 use the continuous local coefficient match at q = 0.11. The transport calculation then uses its computed local coverage.
+- retain0 and retain1 carry the complete air history into hydrogen. The first resolved record of the equivalent CLI control can be exported using `python -m analysis.record_first retain0` or the corresponding name. This reads the first row before any extrapolated cycles. A result at the peak iteration cap must be checked before interpreting it.
+
+## Full cyclic calculations
+
+~~~sh
+python -m h2fatigue.cli run cases/x65/scrC_h2.json --out runs
+python -m h2fatigue.cli run cases/controls/virgin0.json --out runs
+python -m analysis.first_event virgin0
+~~~
+
+Repeat with the desired JSON file. The extractor reads through the first advance exceeding 0.005 mm and rejects a missing event or an unresolved peak at the iteration limit. It does not fill the rest of the trajectory. The new controls use virgin0 (fixed), virgin1 (scaled), virginAir and halfJump1 (scaled with jump increment 0.025). Run them in a clean output folder. Do not mix partial histories from different cases. The virginAir control uses the same base mesh as the air reference. Its stop position is 0.30 mm, beyond the end of the historic 0.25 mm target run.
+
+The primary restart cases are air10, satT and satC. The higher loading uses air15 and satC15. The e40 and e45 inputs change both binding energy and the restart multiplier. Use the zero-history records scrC_h2 and scrC_h4 for the two hydrogen mesh spacings. The retained pressure parameter is overridden by the hydrogen concentration in these cases. No conversion to a service pressure is implied.
+
+## Provenance and boundaries
+
+The supplied source was 2_landmark2_hydrogen_fatigue.zip, SHA-256 b08fb68d1dec6a5d718c8a748058500ff58228eea964f634a9ee2bdb1cc76281. The existing Python package originated in code/h2fatigue. The numerical routines in that package have been retained, with clarifications to comments. Original case names and older article labels are preserved for traceability. The new analysis, controls, workflow, documentation and article tests were prepared for this revision with ChatGPT assistance. See the article disclosure for earlier assistance.
+
+The paper uses data/x65_rerun copied from code/run_data/x65_rerun, and data/air10_ref.csv copied from code/x65_boundary_layer. The checkpoint is h2fatigue/data/x65/precrack_air_dK10.npz. The package's older reference files support legacy comparisons. Do not substitute their non-air histories for the primary series. The old summary growth rates are regression slopes. The article uses raw records for the new passage statistics. The original software also supports a gradient-flow formulation and alternative plasticity options. Their old documentation, notebooks and unit tests remain for provenance. They do not establish any result in the revised paper. The legacy overview in ORIGINAL_README.md describes an earlier scope and may refer to other projects or paths.
+
+For longer equivalence checks run `H2F_SLOW=1 python -m pytest tests/test_boundary_layer.py -q`. Optional gradient-flow tests require a compatible DOLFINx environment. The article analysis needs no DOLFINx. The supplied test log records skips explicitly. The GitHub workflow is provided for future use and has not run on GitHub.
+
+This local snapshot has no configured remote. No new licence is granted. Confirm rights to release the source, archived data and authorship before public distribution.
