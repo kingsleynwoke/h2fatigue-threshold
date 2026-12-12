@@ -1,0 +1,16 @@
+A_10_48_4_25 1 1 0.0 44 1.4
+A_10_48_4_25 2 2 0.0 75 2.4
+A_10_48_4_25 3 2366 0.0 109 3.4
+A_10_48_4_25 20 8776 0.0 733 24.1
+A_10_48_4_25 40 12474 0.0 1623 53.5
+A_10_48_4_25 60 13971 0.0 2671 89.2
+A_10_48_4_25 80 14937 0.0 4052 137.5
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "analysis/grid.py", line 127, in <module>
+    run(sys.argv[1])
+  File "analysis/grid.py", line 111, in run
+    if state.capped: raise RuntimeError('peak iteration limit reached')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: peak iteration limit reached

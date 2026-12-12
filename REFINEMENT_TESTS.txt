@@ -1,0 +1,25 @@
+Paper 2, matched refinement study
+Local default suite in Python 3.12, with a C++17 compiler available
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+python -m pytest -q -rs --tb=short
+..................sss................................................... [ 66%]
+.....................................                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_gradient_flow.py:17: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [1] tests/test_gradient_flow_mesh.py:8: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [2] tests/test_boundary_layer.py:60: slow; set H2F_SLOW=1
+SKIPPED [1] tests/test_boundary_layer.py:77: slow; set H2F_SLOW=1
+106 passed, 5 skipped in 39.20s
+
+The two optional gradient-flow test modules require DOLFINx. The three
+opt-in boundary-layer comparisons passed in the previous release as
+recorded in HISTORY_TESTS.txt and were not repeated for this release.
+The packaged solver and those tests are unchanged.
+
+The release checks also regenerated the figures and the grid summary.
+A separate replay from the supplied air state using the following
+command reproduced the CSV and NPZ outputs byte for byte on this host.
+python -m analysis.regrow from-fields 10_48_4_50 fixed
+
+These checks concern software and numerical consistency. No comparisons
+against physical switch measurements are included in this test count.

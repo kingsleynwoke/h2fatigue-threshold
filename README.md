@@ -2,6 +2,10 @@
 
 Computational companion to **Fatigue history after a switch from air to hydrogen in phase-field models of fracture**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
 
+## Matched numerical study
+
+The current revision adds twelve matched long histories, one run without skipped cycles through its first burst and fifteen switches from five independently prepared air states. The [refinement guide](REFINEMENT.md) explains the records, exact rerun commands and the difference between the fresh and archived air trajectories. See REFINEMENT_TESTS.txt for the tests run on this release.
+
 ## Reproduce the article
 
 Run these commands from the repository root with CPython 3.12. The console commands assume a POSIX shell. On Windows, use the Python executable in the virtual environment in place of the activation command.
@@ -15,10 +19,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m analysis.reproduce
 python -m analysis.switch_summary
 python -m analysis.switch_figure
+python -m analysis.grid_summary
+python -m analysis.grid_plot
 python -m pytest -q -rs
 ~~~
 
-The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates the five original vector figures. The switch commands check the new fields and draw the sixth figure from the exposure sweep. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
+The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates the five original vector figures. The switch commands check the new fields and draw the sixth figure from the exposure sweep. The grid commands recalculate the matched comparisons and produce the seventh vector figure. These commands use the saved cycle trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
 
 ## Testing how a threshold change affects past cycles
 
@@ -52,6 +58,7 @@ The uniform exposure sweep contains 90 fractions, two distinct coefficient field
 
 | Article | Inputs and routines | Outputs under results/ |
 | --- | --- | --- |
+| Matched settings | analysis/grid_summary.py, analysis/grid_plot.py | grid/matched.csv, grid/restart.csv, grid/no_skip.csv, figures/regrown.pdf |
 | Exposure and continuity | analysis/exposure.py, analysis/connectivity.py, analysis/switch_figure.py | switch/exposure.csv, figures/switch.pdf |
 | Resumed loading | analysis/switch.py and analysis/switch_summary.py | switch/summary.csv, switch/cutoffs.csv, individual fields and traces |
 | Local matching | analysis/core.py and h2fatigue/fatigue.py | figures/matching.pdf |

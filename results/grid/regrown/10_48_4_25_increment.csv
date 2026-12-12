@@ -1,0 +1,2 @@
+label,mode,start_um,advance_um,integral_um,passes,last_change,solves,newton,worst,longest,extensions,face_max,target_node,edge_level,cell_level
+10_48_4_25,increment,33.24823222802454,90.85773051206289,116.3743291655887,20,4.5754947522014255e-05,24,459,8.686223946112843e-10,37,0,0.4843986165989673,540,0.4843986165989673,0.4843986165989673

@@ -1,0 +1,5 @@
+case,reference,rows,through,max_um,max_pass_difference
+R_10_48_4_50,data/x65_rerun/scrC_h2.csv,77,1420,9.465185302204304e-06,0
+R_5_48_4_50,data/x65_rerun/scrC_h4.csv,83,1366,8.573319082438857e-06,0
+F_10_48_4_50,results/first_event/virgin0.csv,56,4750,6.164922600193634e-07,0
+R_10_48_4_25,results/first_event/halfJump1.csv,65,523,7.391703221726331e-08,0

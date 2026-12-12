@@ -10,3 +10,4 @@ runs/
 *.h5
 *.xdmf
 *.bp/
+analysis/grid_kernel.so
