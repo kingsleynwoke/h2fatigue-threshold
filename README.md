@@ -33,6 +33,8 @@ The fast analysis reads the archived cyclic records and saved air state. It perf
 
 In the output CSV files, lengths are in mm except columns marked um. Cycles count from the indicated starting state. A blank comparison or NaN means the trace did not reach that position. The window statistic integrates the first-passage staircase exactly. The plotted targets spaced one micrometre apart are separate from that quadrature.
 
+For interactive use, open notebooks/Paper_2.ipynb in a Jupyter environment with the listed dependencies. The previous Colab notebooks pulled from a different repository. This notebook reads only the local copy.
+
 ## New calculations
 
 To replay a single complete cycle from the stored state, use any subset of the following names. Each run writes a CSV in results/one_cycle. Omit the names to run them all. The default CLI run schedules can be long, especially if history is retained.
@@ -61,7 +63,7 @@ The primary restart cases are air10, satT and satC. The higher loading uses air1
 
 The supplied source was 2_landmark2_hydrogen_fatigue.zip, SHA-256 b08fb68d1dec6a5d718c8a748058500ff58228eea964f634a9ee2bdb1cc76281. The existing Python package originated in code/h2fatigue. The numerical routines in that package have been retained, with clarifications to comments. Original case names and older article labels are preserved for traceability. The new analysis, controls, workflow, documentation and article tests were prepared for this revision with ChatGPT assistance. See the article disclosure for earlier assistance.
 
-The paper uses data/x65_rerun copied from code/run_data/x65_rerun, and data/air10_ref.csv copied from code/x65_boundary_layer. The checkpoint is h2fatigue/data/x65/precrack_air_dK10.npz. The package's older reference files support legacy comparisons. Do not substitute their non-air histories for the primary series. The old summary growth rates are regression slopes. The article uses raw records for the new passage statistics. The original software also supports a gradient-flow formulation and alternative plasticity options. Their old documentation, notebooks and unit tests remain for provenance. They do not establish any result in the revised paper. The legacy overview in ORIGINAL_README.md describes an earlier scope and may refer to other projects or paths.
+The paper uses data/x65_rerun copied from code/run_data/x65_rerun, and data/air10_ref.csv copied from code/x65_boundary_layer. The checkpoint is h2fatigue/data/x65/precrack_air_dK10.npz. The package's older reference files support legacy comparisons. Do not substitute their non-air histories for the primary series. The old summary growth rates are regression slopes. The article uses raw records for the new passage statistics. The original software also supports a gradient-flow formulation and alternative plasticity options. Their old documentation and solver tests remain for provenance. They do not establish any result in the revised paper. The legacy overview in ORIGINAL_README.md describes an earlier scope and may refer to other projects or paths.
 
 For longer equivalence checks run `H2F_SLOW=1 python -m pytest tests/test_boundary_layer.py -q`. Optional gradient-flow tests require a compatible DOLFINx environment. The article analysis needs no DOLFINx. The supplied test log records skips explicitly. The GitHub workflow is provided for future use and has not run on GitHub.
 

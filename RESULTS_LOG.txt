@@ -1,0 +1,17 @@
+.................sss.................................................... [ 87%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_gradient_flow.py:17: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [1] tests/test_gradient_flow_mesh.py:8: could not import 'dolfinx': No module named 'dolfinx'
+SKIPPED [2] tests/test_boundary_layer.py:60: slow; set H2F_SLOW=1
+SKIPPED [1] tests/test_boundary_layer.py:77: slow; set H2F_SLOW=1
+79 passed, 5 skipped, 1 warning in 29.96s
