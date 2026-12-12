@@ -108,3 +108,25 @@ python -m analysis.reproduce
 The class in analysis/retry.py uses the packaged mechanics update. It logs each call to the mechanical solver and permits up to 180 iterations when the existing residual test would reject a solve at 60. It uses the original material law, return map, line search and acceptance thresholds. No change was made to the package's default mechanics routine. The first 60-iteration rejection in the replay occurs at mechanics call 37. The archived results/retry/mechanics.csv stores the norm at that limit, the initial norm and the final norm. Residuals are scaled by the maximum of one and the initial norm. The acceptance limit is 1e-6 for this scaled residual. This criterion is separate from the staggered damage tolerance of 1e-4.
 
 The regression test checks the archived failure and residuals. Differences between numerical libraries and platforms may shift iteration counts. Save new runs separately if you need to preserve the original diagnostic trace.
+
+## Two-column manuscript, Appendix B
+
+The first-cycle controls now include 32 and 64 equal load increments for both laws with full retention of the air history. The air checkpoint is held fixed and the two case files differ only in name and the threshold exponent. The nonlinear solves are expensive. For a quick audit of the archived evidence run the two commands below.
+
+~~~sh
+python -m analysis.fine_summary
+python -m pytest -q tests/test_fine_summary.py
+~~~
+
+For a full replay of the four additional runs, first use a fresh working copy and run the commands below from the repository root. Each call updates only its own trace and result. The summary uses the archived 8-step and 16-step results as well. A blank diagnostic field indicates that the older run did not record that quantity. Differences use the finer result as denominator.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m analysis.refine_history 32 retain0
+python -m analysis.refine_history 64 retain0
+python -m analysis.refine_history 32 retain1
+python -m analysis.refine_history 64 retain1
+python -m analysis.fine_summary
+~~~
+
+The companion retry class retains the original acceptance threshold. The trace counts include an extra mechanical solve after peak damage converges. There are n plus the number of staggered passes in a complete cycle with n increments. A residual that fails at iteration 60 permits an extension to at most 180. The summary checks the scaled final residual of each solve and the residual at 60 whenever an extension occurred. The force unit in history_N follows from integrating an energy per unit volume over the two-dimensional half-disc. The sum is over quadrature points and includes their integration weights. A small change in this integral need not imply small changes at every point.
