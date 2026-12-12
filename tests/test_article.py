@@ -111,3 +111,19 @@ def test_first_burst_controls(name, cycle, tip):
     assert np.count_nonzero(np.diff(a["crack_length"]) > 0.005) == 1
     assert a["cycle"][-2] == cycle - 1
     assert a["staggered_passes"].max() < 200
+
+
+def test_retained_history_first_cycle():
+    with np.load(ROOT / "h2fatigue/data/x65/precrack_air_dK10.npz") as s:
+        for case, passes, advance in [
+            ("retain0", 20, 90.725883),
+            ("retain1", 85, 207.086808),
+        ]:
+            row = np.genfromtxt(
+                ROOT / f"results/one_cycle/{case}.csv", delimiter=",", names=True
+            )
+            assert row["cycle"] == s["N"] + 1
+            assert row["jumps"] == s["jumps"]
+            assert row["staggered_passes"] == passes
+            assert row["capped"] == 0
+            assert (row["crack_length"] - s["a"]) * 1000 == pytest.approx(advance)
