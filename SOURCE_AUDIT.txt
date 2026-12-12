@@ -1,0 +1,7 @@
+Original solver and existing case files checked 58
+Byte-identical files 55
+Python modules checked 22
+Files differing only in syntax-neutral text after excluding comments and docstrings
+h2fatigue/fatigue.py
+h2fatigue/hydrogen.py
+h2fatigue/models/boundary_layer/model.py

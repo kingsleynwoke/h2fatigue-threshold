@@ -1,0 +1,2 @@
+time,cycle,crack_length,c_peak,jumps,staggered_passes,max_abar_over_aT,case,increments,advance_um,max_damage_rise,integrated_history_increment,capped
+433.8795488401788,20388,0.12402927758625715,1.0266377867975016,188,19,81.77645537567447,retain0,8,90.74946872269196,0.8268471294959554,14.904141025851937,0

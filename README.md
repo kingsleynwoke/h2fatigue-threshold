@@ -16,7 +16,7 @@ python -m analysis.reproduce
 python -m pytest -q -rs
 ~~~
 
-The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates four vector figures. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
+The fast analysis reads the archived cyclic records and saved air state. It performs new linear finite-element solves, recomputes passage times and regenerates five vector figures. It does not recompute the full cyclic trajectories. If the exact dependency versions are unavailable for your platform, install the compatible ranges using `python -m pip install -e ".[plot,test]"`. Small numerical differences are possible across sparse solvers. The checked-in inputs and outputs allow comparison.
 
 ## Where each result comes from
 
@@ -26,6 +26,9 @@ The fast analysis reads the archived cyclic records and saved air state. It perf
 | Material inputs | cases/x65/*.json, h2fatigue/models/boundary_layer/model.py | coverage.csv |
 | Energy distribution and projected damage | analysis/core.py, air checkpoint | weights.csv, frozen.csv, figures/checkpoint.pdf |
 | Error bound before projection | analysis/bound.py | bound.csv |
+| Damage irreversibility | analysis/obstacle.py | obstacle.csv |
+| Front sensitivity and integrated ligament damage | analysis/contours.py | contours.csv, figures/contours.pdf |
+| Time resolution | analysis/resolution.py and analysis/summary_resolution.py | resolution/, resolution_summary.csv |
 | Coupled restart | analysis/one_cycle.py and analysis/record_first.py | one_cycle/ |
 | Burst positions and waiting times | data/air10_ref.csv, data/x65_rerun/*.csv | events.csv, figures/histories.pdf |
 | First passages and sensitivity | analysis/reproduce.py | passages.csv, ratios.csv, windows.csv, figures/targets.pdf |
@@ -46,6 +49,20 @@ python -m analysis.one_cycle air10 satT satC match0 match1 retain0 retain1
 - air10, satT and satC repeat the archived initialisation with air, the fixed threshold and the scaled threshold.
 - match0 and match1 use the continuous local coefficient match at q = 0.11. The transport calculation then uses its computed local coverage.
 - retain0 and retain1 carry the complete air history into hydrogen. The first resolved record of the equivalent CLI control can be exported using `python -m analysis.record_first retain0` or the corresponding name. This reads the first row before any extrapolated cycles. A result at the peak iteration cap must be checked before interpreting it.
+
+## Verification revision
+
+This version continues the history of the standalone Paper 2 repository from c5a9f83. No remote is required. The material model and the cyclic solver are unchanged. The new active set calculations operate only on the saved state. Their common admissible set is the same for all transfer conventions. Use the root-level replay command to recompute the obstacle solutions, their projected residuals, the contour sensitivity and the time-step summary.
+
+To rerun the slower load-step trials, read the 16-step retry note below before using these commands. The first command defaults to all five cases, or accepts case names after the module. Each run starts from the original cycle-20,387 checkpoint. A baseline stored in results/one_cycle supplies the four-step retained-history values. New runs for those cases use eight and sixteen increments. The two retained cases may take appreciably longer than the air and proportional cases.
+
+~~~sh
+python -m analysis.resolution
+python -m analysis.retry
+python -m analysis.reproduce
+~~~
+
+The contour scan varies only the measurement cutoff on the stored and recomputed frozen fields. It does not change the transport boundary condition or rerun cyclic crack growth. The field integral uses only the first 0.30 mm of the ligament on the original mesh.
 
 ## Full cyclic calculations
 
@@ -68,3 +85,26 @@ The paper uses data/x65_rerun copied from code/run_data/x65_rerun, and data/air1
 For longer equivalence checks run `H2F_SLOW=1 python -m pytest tests/test_boundary_layer.py -q`. Optional gradient-flow tests require a compatible DOLFINx environment. The article analysis needs no DOLFINx. The supplied test log records skips explicitly. The GitHub workflow is provided for future use and has not run on GitHub.
 
 This local snapshot has no configured remote. No new licence is granted. Confirm rights to release the source, archived data and authorship before public distribution.
+
+## Provenance check
+
+The numerical solver and original case definitions are carried over from the author's supplied archive. The added controls are in cases/controls. Reproduce the input comparison locally if you have the original ZIP.
+
+~~~sh
+python -m analysis.compare_source /path/to/2_landmark2_hydrogen_fatigue.zip
+~~~
+
+Of 58 files in the original Python package and original case folders, 55 are byte-identical. The other three have comment or docstring changes. All 22 Python modules have the same executable syntax after removing docstrings. This audit covers the author's uploaded ZIP. It makes no claim that the upload is identical to a live GitHub branch. The analysis scripts, tests, control cases, notebook, CI workflow and article outputs are additional or revised material. The archive is a standalone local Git history, with no configured GitHub remote.
+
+## The 16-step retained-history retry
+
+The default simulation of retain1 at 16 increments failed at the peak under the 60-iteration Newton limit. The failure is kept in results/retry/standard_failure.txt. The command for running all resolution cases is expected to stop on this last case on the reference platform. The following command runs the isolated retry and writes separate files. Then rerun the analysis.
+
+~~~sh
+python -m analysis.retry
+python -m analysis.reproduce
+~~~
+
+The class in analysis/retry.py uses the packaged mechanics update. It logs each call to the mechanical solver and permits up to 180 iterations when the existing residual test would reject a solve at 60. It uses the original material law, return map, line search and acceptance thresholds. No change was made to the package's default mechanics routine. The first 60-iteration rejection in the replay occurs at mechanics call 37. The archived results/retry/mechanics.csv stores the norm at that limit, the initial norm and the final norm. Residuals are scaled by the maximum of one and the initial norm. The acceptance limit is 1e-6 for this scaled residual. This criterion is separate from the staggered damage tolerance of 1e-4.
+
+The regression test checks the archived failure and residuals. Differences between numerical libraries and platforms may shift iteration counts. Save new runs separately if you need to preserve the original diagnostic trace.

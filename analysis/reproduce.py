@@ -168,9 +168,15 @@ def main():
         q = 1 - 0.89 * theta
         bind.append({"binding": e, "theta": theta, "q": q, "scale": q**-1.5})
     write("coverage.csv", bind)
+    from .contours import main as contour_figure
+    from .obstacle import evaluate
     from .plots import render
+    from .summary_resolution import collect
 
     render(data, sensitivity)
+    contour_figure()
+    write("obstacle.csv", evaluate())
+    write("resolution_summary.csv", collect())
 
 
 if __name__ == "__main__":
