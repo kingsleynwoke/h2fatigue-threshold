@@ -1,0 +1,819 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,headheight=12pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,mathptmx,graphicx,booktabs,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{205C73}
+\definecolor{ink}{HTML}{172631}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={Fatigue history after a switch from air to hydrogen in phase-field models of fracture},
+pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Hydrogen-assisted fatigue in pipeline steel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Preprint submitted for peer review}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{4pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}
+\setlength\columnsep{6.5mm}
+\setlength\textfloatsep{12pt plus 2pt minus 3pt}
+\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{2.4pt}
+\setlength{\emergencystretch}{1.35em}
+\widowpenalty=7000 \clubpenalty=6500
+\newcommand{\fig}[3]{\begin{figure*}[!t]\centering\includegraphics[width=.98\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure*}}
+\newcommand{\subtitle}[1]{\par\medskip\noindent\textit{#1}\par\nobreak\noindent}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\dk}{\Delta K}
+\newcommand{\ku}{\,\mathrm{MPa}\sqrt{\mathrm{m}}}
+\newcommand{\ab}{\bar{\alpha}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi.org/#1}}}
+
+\begin{document}
+\lefthyphenmin=2\relax \righthyphenmin=3\relax
+\hyphenpenalty=150 \doublehyphendemerits=50000
+\finalhyphendemerits=50000 \brokenpenalty=10000
+\hyphenation{MPa HEDE Table Section Appendix threshold}
+\twocolumn[{
+\begingroup\parindent=0pt
+{\raggedright\fontsize{19.5}{22}\selectfont Fatigue history after a switch from air to hydrogen\\in phase-field models of fracture\par}
+\vspace{9pt}
+{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
+\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\par}
+\vspace{4pt}
+{\small $^{*}$ \textit{Corresponding author:}\quad
+\href{mailto:chimezienwok@gmail.com}{chimezienwok@gmail.com} (K.C. Nwokebirinwa);\quad
+\href{mailto:dirk.peschka@wias-berlin.de}{dirk.peschka@wias-berlin.de} (D. Peschka)\par}
+\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}
+{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\
+Hydrogen embrittlement\\
+Fatigue crack growth\\
+Phase-field fracture\\
+Pipeline steel\\
+Load history
+\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}
+{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}
+\fontsize{9.5}{11.15}\selectfont
+A fatigue test in hydrogen often begins with a crack grown in air. If hydrogen lowers the fatigue threshold in a phase-field model, should the new threshold apply to cycles already completed? For Carrara-type power-law fatigue degradation $F_p(v)=[2/(1+v)]^p$, we derive exact finite-history matching relations showing that scaling the threshold multiplies the cycle ratio by $1/q$ independently of $p$, while isothermal crack-growth curves exhibit an exact $(C_{\rm env}, E_b)$ non-identifiability under linear lattice transport. For inverse-square degradation ($p=2$), two history rules give identical resistance under constant occupancy when loading starts from zero history: incremental weighting (I) weights each increment at the threshold in force when it occurred, whereas retrospective weighting (R) applies the current threshold to the entire history. In a nominal X65 boundary-layer model switched from the same air state, the outer $d=0.95$ contour moves $90.91\um$ under I and $207.09\um$ under R in the first pre-saturated cycle (versus $90.73\um$ for fixed threshold F), with R exceeding I by $114.8$--$116.5\um$ across five independent discretisations. Starting instead from a hydrogen-free interior ($C_0=0$), transient ingress at $1$~Hz reproduces the full separation within two cycles ($90.58\um$ under I versus $205.99\um$ under R), whereas at $46.99$~Hz moving-boundary diffusion feedback drives R from $60.29\um$ to $229.35\um$ over five cycles while F and I stall at $13.76\um$. Only R connects the high-damage zone to the original crack face. Distinguishing these rules experimentally requires a controlled environmental switch paired with independent hydrogen-uptake and physical crack-extension measurements.
+\end{minipage}
+\par\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\endgroup
+}]
+\thispagestyle{start}
+\section{Introduction}
+Growing a precrack in air leaves a plastic zone and a history of cyclic deformation around the tip. A model of the subsequent hydrogen test must specify how it carries that history across the change of environment. Two calculations can start with the same crack length and predict different advances on the very next cycle. The difference matters when only a few crack advances are available to estimate a growth rate.
+
+If hydrogen reduces the energy needed to extend a crack, should the fatigue threshold fall in the same proportion? The answer depends on the physical meaning assigned to the threshold. It also depends on how the model carries the past loading into the new environment.
+
+\subsection{Physical meaning of the fatigue threshold}
+In the formulation of Carrara et al.~\cite{carrara}, an accumulated energy density controls a reduction in fracture resistance. The threshold is a local value of that history. It differs from the stress-intensity range $\Delta K_{\mathrm{th}}$ measured in a long-crack fatigue test. A change in one need not imply the same fractional change in the other.
+
+The distinction becomes important when this formulation is coupled to hydrogen transport. The cohesive description of Serebrinsky et al.~\cite{sere} and the phase-field treatment of Mart\'inez-Pa\~neda et al.~\cite{mp} connect local hydrogen content to resistance to separation. Golahmar et al.~\cite{gol} combined a hydrogen-dependent fracture energy with cumulative fatigue degradation. We take their inverse-square fatigue function as the starting point. A decrease in fracture energy then leaves a modelling choice. A threshold specified independently can remain fixed, whereas a threshold defined as a fraction of fracture energy per unit length can be recalculated as hydrogen accumulates.
+
+Other formulations use a different physical definition. Cui et al.~\cite{cui} introduce an endurance-stress threshold in a cyclic accumulation law and examine pressure, frequency and precharging in a pressure-vessel steel. Yang et al.~\cite{yang} treat transport and fatigue on different time scales and examine sensitivity to the fatigue parameters. An anisotropic formulation by Yang et al.~\cite{anisotropy} also addresses the orientation dependence of growth in pipeline steels. The derivation below is specific to the history and degradation function we define. Applying it to a different accumulation law requires a separate check of the change in history per cycle.
+
+\subsection{Experimental evidence for hydrogen-assisted fatigue}
+Crack-growth measurements alone can leave several explanations open. For example, Myhre et al.~\cite{myhre} examined modern and vintage X65 steels under electrochemical charging. At 0.01~Hz the reported acceleration in the modern steel changed from 6.3 to 22.9 as $\dk$ increased from 11 to $18\ku$. In the vintage steel the corresponding values were 1.5 and 30. A single high acceleration therefore provides little evidence for one particular threshold law. In gaseous hydrogen, orientation also matters. Ronevich et al.~\cite{ronevich} observed slower growth across the pearlite bands of X65 than along them. Their X65 comparison at load ratio 0.5 includes tests in air at 10~Hz and in hydrogen at 21~MPa and 1~Hz, as plotted by Zafra et al.~\cite{zafra}. Weld location and heat-affected zones introduce further variation~\cite{drexler}. The isotropic model used here cannot distinguish the two band orientations.
+
+We separate two questions. The first is whether hydrogen changes the local threshold for fatigue degradation. The second is whether a change of threshold alters the weight of loading accumulated before exposure. We derive the local resistance for each choice and compare the predictions for a single air-grown crack. We then use longer cyclic records to examine what a comparison of growth rates can establish.
+
+\subsection{Scope of the calculation}
+The study uses one family of boundary-layer models. The crack tip is loaded through a prescribed mode-I stress-intensity field. The steel parameters set the scale of the calculation. No fatigue data from a particular heat of X65 enter the analysis. We measure the displacement and continuity of a damage contour, the change in damage along the ligament and the cycles needed to reach specified positions. These comparisons require no fit to a Paris law.
+
+\section{Local fracture resistance and fatigue history}
+Let $G_0$ denote the fracture energy in air, $\ell$ the phase-field length and $\theta$ the fractional occupancy of sites associated with separation. The fraction of fracture energy retained before fatigue degradation is $q=1-\chi\theta$, where $0<q\leq 1$. For a given accumulated history $\ab$, define
+\begin{equation}
+\begin{gathered}
+T_0=\frac{G_0}{12\ell},\quad T_q=q^\zeta T_0,\quad
+ G_d=qG_0\,F(\ab/T_q), \\[2pt]
+ F(v)=\begin{cases}1,&0\leq v\leq 1,\\[2pt]
+ 4/(1+v)^2,&v>1 .
+ \end{cases}\label{law}
+\end{gathered}
+\end{equation}
+The value $\zeta=0$ keeps the threshold fixed. The value $\zeta=1$ scales it with the fracture energy. Both models give $G_d=qG_0$ before their respective thresholds are crossed. Once the scaled threshold is crossed, it gives a lower coefficient at the same history (Fig.~\ref{match}a). $T_0$ and $T_q$ have dimensions of energy per unit volume.
+
+\subsection{Exact matching at finite history}
+Write $x=\ab_{\mathrm{air}}/T_0$ and $y=\ab_{\mathrm H}/T_0$. We seek a nonnegative $y$ for which $F(x)=qF(y/q^\zeta)$. Take $0<q<1$. Since the right side is at most $q$, equality requires
+\begin{equation}
+ x\geq x_*=\frac{2}{\sqrt q}-1 . \label{limit}
+\end{equation}
+At $x=x_*$ any $0\le y\le q^\zeta$ gives equality. Above $x_*$ both sides lie on their decreasing branches. Taking positive square roots gives $1+y/q^\zeta=\sqrt q(1+x)$, hence
+\begin{equation}
+\begin{gathered}
+y=q^\zeta\big[\sqrt q(x+1)-1\big]
+   =s_\zeta x-b_\zeta,\\[2pt]
+ s_\zeta=q^{\zeta+1/2},\quad b_\zeta=q^\zeta(1-\sqrt q). \label{map}
+\end{gathered}
+\end{equation}
+This solution is unique on the decreasing branch. Below $x_*$ even fresh material in hydrogen has less resistance than the air state. No adjustment of fatigue history alone can remove the difference.
+\fig{matching}{Local resistance and the matching relation at $q=0.11$. In (b), dividing $y$ by $q^\zeta$ places both threshold choices on the same curve. The vertical segment at $x_*$ represents the full set of matches at equality.}{match}
+
+\subsection{What the slope can predict}
+For $x>x_*$ the proportional approximation $y=s_\zeta x$ omits a constant. Relative to the proportional value, the omitted fraction is
+\begin{equation}
+ \frac{s_\zeta x-y}{s_\zeta x}=\frac{q^{-1/2}-1}{x}.
+ \label{err}
+\end{equation}
+At $q=0.11$, $x_*=5.03$ and the fraction falls to 5\% at $x=40.30$. This is an error in the transferred history. The effect on the coefficient follows separately. Whenever $\sqrt q\,x>1$ and $x>1$, substitution gives
+\begin{equation}
+ \frac{qF(s_\zeta x/q^\zeta)}{F(x)}
+ =\left[\frac{\sqrt q(1+x)}{1+\sqrt q\,x}\right]^2 < 1 . \label{coef}
+\end{equation}
+At $x=10$ the ratio is approximately 0.71. The two threshold choices yield exactly the same coefficient under proportional transfer because $s_\zeta/q^\zeta=\sqrt q$. Thus the first damage solve after this transfer cannot, on its own, distinguish the two laws at uniform $q$.
+
+A different conclusion holds for increments. Between two matched states on the active branch at the same $q$, subtraction of Eq.~\eqref{map} gives $\Delta y=s_\zeta\Delta x$ exactly. Define $r_{\mathrm{air}}=\Delta x/\Delta N_{\mathrm{air}}$ and $r_{\mathrm H}=\Delta y/\Delta N_{\mathrm H}$ over the respective intervals. The cycle ratio is then
+\begin{equation}
+ \frac{\Delta N_{\mathrm{air}}}{\Delta N_{\mathrm H}}
+ = \frac{r_{\mathrm H}}{r_{\mathrm{air}}}\,A_\zeta,\quad
+ A_\zeta=s_\zeta^{-1}=q^{-(\zeta+1/2)} .\label{scale}
+\end{equation}
+For $q=0.11$, $A_0=3.015$ and $A_1=27.410$. The additional factor $1/q$ comes entirely from moving the threshold. No assumption of a large history is needed for the cancellation of the offset between matched states.
+
+For example, consider the fixed threshold at $q=0.11$. As $x$ increases from 10 to 20, the matching values of $y$ increase from 2.65 to 5.96. A proportional transfer instead gives 3.32 and 6.63. Before rounding, both rules give the same increment of $10\sqrt{0.11}$. A comparison based only on the increments can therefore miss a substantial error in the starting resistance.
+
+The exact matching algebra generalises immediately to the arbitrary-exponent Carrara degradation function $F_p(v)=[2/(1+v)]^p$ ($v>1$, $p>0$), used for example with $p=1.25$ in our coupled elastoplastic C(T) framework~\cite{paper6}. Solving $F_p(x)=qF_p(y/q^\zeta)$ yields $x_*(p)=2q^{-1/p}-1$, slope $s_{\zeta,p}=q^{\zeta+1/p}$, offset $b_{\zeta,p}=q^\zeta(1-q^{1/p})$, and cycle ratio $A_{\zeta,p}=q^{-(\zeta+1/p)}$, while the immediate post-switch ratio in Section~3.3 satisfies $q^p\le G_{d,\mathrm{R}}/G_{d,\mathrm{I}}\le 1$. Thus the additional factor $1/q$ from scaling the threshold is strictly invariant to $p$. At $q=0.11$ and $p=1.25$, $A_0=5.85$ and $A_1=53.15$; at the $5.5$~MPa API~5L~X52 coverage of Ref.~\cite{paper6} ($\theta=0.793$, $q=0.2942$), $A_0=2.66$ and $A_1=9.04$, directly explaining the order-of-magnitude acceleration observed under scaled-threshold degradation from zero prior air history ($x=0$).
+
+\subsection{Why local matching does not determine the crack path}
+Equation~\eqref{scale} gives the cycle ratio $A_\zeta$ only when the two mean increments per cycle agree. Even at fixed $q$, a change in plastic strain can change the tensile energy accumulated in a cycle. When coverage varies in time, both the slope and the offset in Eq.~\eqref{map} vary. A crack also samples many material points, including previously unloaded points for which Eq.~\eqref{limit} fails.
+
+For a prescribed damage field and tensile driving history, equality of $G_d$ everywhere is sufficient to give the same linear damage problem. Equality at the tip alone is insufficient because the gradient term couples neighbouring points. We therefore quantify the mismatch over the spatial field and examine the cyclic response separately.
+
+
+\section{Boundary-layer model}
+\subsection{Mechanical loading and plastic flow}
+The domain is the upper half of a disc of radius $L=50$~mm centred on the original crack tip. The negative horizontal axis is traction-free. On the positive axis the normal displacement vanishes and the tangential traction is zero. In plane strain the displacement imposed on the arc at polar angle $\varphi$ is
+\begin{equation}
+ \mathbf u(L,\varphi)=\frac{K_I}{2\mu}\sqrt{\frac{L}{2\pi}}\,
+ (3-4\nu-\cos\varphi)
+ \begin{pmatrix}\cos(\varphi/2)\\ \sin(\varphi/2)\end{pmatrix}.
+\end{equation}
+The stress intensity cycles from $R K_{\max}$ to $K_{\max}$ and back along a cosine wave. In a calculation starting from rest the first half-cycle rises from zero. The primary calculations use $R=0.5$ and $K_{\max}=20\ku$, giving $\dk=10\ku$.
+
+Let $d$ increase from zero in intact material to one in a fully broken region and set $g(d)=(1-d)^2+k$. For the elastic strain $\boldsymbol\varepsilon^e=\boldsymbol\varepsilon-\boldsymbol\varepsilon^p$, the equilibrium equation and Cauchy stress are
+\begin{equation}
+ \nabla\cdot\boldsymbol\sigma=\mathbf 0,\quad
+ \boldsymbol\sigma=g(d)\widetilde{\boldsymbol\sigma},\quad
+ \widetilde{\boldsymbol\sigma}=\mathsf C:\boldsymbol\varepsilon^e .
+\end{equation}
+The elastic tensor $\mathsf C$ is isotropic. The yield condition uses the effective stress $\widetilde{\boldsymbol\sigma}$. With backstress $\mathbf X$ and $\boldsymbol\xi=\mathrm{dev}\,\widetilde{\boldsymbol\sigma}-\mathbf X$, the von Mises stress is $\sigma_{\rm eq}=\sqrt{3\boldsymbol\xi:\boldsymbol\xi/2}$. The radial return uses
+\begin{equation}
+\begin{gathered}
+\Delta\lambda=\frac{\langle\sigma_{\rm eq}^{\rm tr}-\sigma_y\rangle_+}{3\mu+H_k},\quad
+ \Delta\boldsymbol\varepsilon^p=\tfrac32\Delta\lambda\,\mathbf n,\\[2pt]
+ \Delta\mathbf X=H_k\Delta\lambda\,\mathbf n,\quad
+ \mathbf n=\boldsymbol\xi^{\rm tr}/\sigma_{\rm eq}^{\rm tr}
+\end{gathered}
+\end{equation}
+on plastic steps. The superscript $\mathrm{tr}$ denotes the elastic trial state, $H_k$ is the kinematic hardening modulus and $\langle z\rangle_+=\max(0,z)$.
+
+\subsection{Two distinct histories}
+The damage driver uses the positive volumetric part and the full deviatoric part of the elastic energy, following the split of Amor et al.~\cite{amor}. With bulk modulus $B$ and shear modulus $\mu$,
+\begin{equation}
+ \psi^+=\tfrac12 B\langle\mathrm{tr}\,\boldsymbol\varepsilon^e\rangle_+^2+
+ \mu\,\mathrm{dev}\,\boldsymbol\varepsilon^e:\mathrm{dev}\,\boldsymbol\varepsilon^e .
+\end{equation}
+The peak history $\mathcal H$ stores the largest $\psi^+$ encountered during the peak updates. The fatigue history instead adds positive increments of the degraded driver $\alpha=g(d)\psi^+$ at successive load steps $j$,
+\begin{equation}
+ \ab_j=\ab_{j-1}+\langle\alpha_j-\alpha_{j-1}\rangle_+ . \label{history}
+\end{equation}
+A repeated peak can increase $\ab$ while leaving $\mathcal H$ unchanged. Plastic work does not enter Eq.~\eqref{history} directly. The energy split applies to the damage driver, while the stress degradation acts on the full effective stress.
+
+\subsection{When does the new threshold take effect?}\label{timing}
+Consider the first load peak $p$ after exposure. Write $x$ for the air history in units of $T_0$ and let $\delta_j=\langle\alpha_j-\alpha_{j-1}\rangle_+/T_0$ for each step after the switch. We evaluate $q_j$ at the start of step $j$. The damage calculation at the peak uses the completed steps $1\le j<p$. Each rule gives $G_d=q_pG_0F(v)$, with
+\begin{equation}
+\begin{aligned}
+ v_{\rm F}&=x+\sum_{j<p}\delta_j,\\
+ v_{\rm I}&=x+\sum_{j<p}\delta_j/q_j,\\
+ v_{\rm R}&=\Big(x+\sum_{j<p}\delta_j\Big)/q_p .
+\end{aligned}\label{rules}
+\end{equation}
+The fixed rule (F) uses the air threshold throughout. The incremental rule (I) counts each increment using the threshold in effect at that step. The retrospective rule (R) applies the current threshold to the entire history. F and R correspond to Eq.~\eqref{law} with $\zeta=0$ and 1, respectively, and retain the original air history. Rule I stores the sum of the weighted increments as a separate state variable.
+
+For the same loading increments at a material point,
+\begin{equation}
+\begin{aligned}
+v_{\rm R}-v_{\rm I}
+ &=x(1/q_p-1)\\
+ &\quad+\sum_{j<p}\delta_j(1/q_p-1/q_j).
+\end{aligned}\label{gap}
+\end{equation}
+The first term measures the effect of reweighting the air history. The second measures the effect of varying occupancy after the switch. At constant $q$ the second term vanishes. An experiment at constant $q$ starting from $x=0$ therefore cannot distinguish I and R. If $q_p$ is the lowest fraction so far, $v_{\rm F}\le v_{\rm I}\le v_{\rm R}$. Recovery of $q$ can reverse the last inequality.
+
+Immediately after a switch to uniform $q$, before any new loading, F and I coincide. The ratio of the two remaining local coefficients satisfies
+\begin{equation}
+ q^2\le\frac{G_{d,\rm R}}{G_{d,\rm I}}
+ =\frac{F(x/q)}{F(x)}\le 1 .\label{switchbound}
+\end{equation}
+The ratio is one for $x\le q$. For $q<x\le1$ it decreases as $4q^2/(q+x)^2$. Above one it equals $q^2(1+x)^2/(q+x)^2$ and approaches $q^2$ as $x$ increases. These local bounds imply no corresponding bound on contour motion after stresses redistribute.
+
+\subsection{Damage and hydrogen transport}
+The damage update solves the linear problem
+\begin{equation}
+ (G_d/\ell+2\mathcal H)d-\nabla\cdot(G_d\ell\nabla d)=2\mathcal H
+ \label{damage}
+\end{equation}
+with zero normal flux. We clip the nodal solution to $[d_{\rm old},1]$ to prevent healing. This projection can leave a residual in Eq.~\eqref{damage} at constrained nodes. It is an approximation to an irreversible damage update.
+
+We express the lattice hydrogen concentration $C$ in weight parts per million (wppm). The hydrostatic stress $\sigma_h=\mathrm{tr}\,\boldsymbol\sigma/3$ is positive in tension. With gas constant $\mathcal R$, absolute temperature $T$ and $\beta=V_H/(\mathcal R T)$ in consistent units, the transport law reads
+\begin{equation}
+\begin{gathered}
+\partial_t C=D\nabla\cdot(\nabla C-\beta C\nabla\sigma_h),\\[2pt]
+ \frac{\theta}{1-\theta}=\kappa_C C\exp\!\left(\frac{E_b}{\mathcal R T}\right). \label{transport}
+\end{gathered}
+\end{equation}
+On the crack face, outer arc and nodes with $d>0.95$, the concentration equals $C_{\rm env}\exp(\beta\sigma_h)$. The remaining boundary has zero normal flux. The solver advances $C/C_{\rm env}$, initially equal to one in the hydrogen runs. It assumes immediate access of hydrogen to broken nodes and local equilibrium for occupancy. The binding energy $E_b$ enters this occupancy relation. It does not introduce a separate transport equation for trapped hydrogen.
+
+\subsection{An ambiguity in inferring the binding energy}
+For any constant $b>0$, consider the simultaneous change
+\begin{equation}
+ C_{\rm env}'=bC_{\rm env},\quad C'=bC,\quad E_b'=E_b-\mathcal R T\ln b .
+ \label{symmetry}
+\end{equation}
+At fixed temperature the occupancy odds in Eq.~\eqref{transport} are unchanged. For a given stress field the transport problem is linear in $C$, and the transformed initial and boundary concentrations scale by $b$. Since the mechanical update uses concentration only through $\theta$, the same argument applies at each subsequent step. The two parameter pairs produce identical damage and crack histories in this model.
+
+At 293~K, doubling the prescribed uptake and lowering $E_b$ by $1.69$~kJ/mol therefore leaves these observables unchanged. Fitting a single isothermal crack-growth curve cannot resolve the two parameters separately. A measured lattice concentration or an independent estimate of site binding can remove this particular ambiguity. The invariance breaks during transient ingress when active nonlinear Oriani trapping enters the capacitance (as in Ref.~\cite{paper6}), or under concentration-dependent diffusivity or direct mechanical dependence on $C$, although the equilibrium occupancy degeneracy in $\theta$ still persists once lattice hydrogen saturates.
+
+\subsection{Choice of material scale}
+The calculations use a nominal X65 yield strength and a reference toughness of $200\ku$. The plane-strain conversion $G_0=(1-\nu^2)K^2/E$ gives approximately $173$~N/mm. The toughness, hardening modulus and length scale are model inputs. They were not measured together on a single steel specimen.
+
+\section{Numerical experiments}
+\begin{table*}[!tb]
+\small
+\caption{Inputs to the boundary-layer calculations. The energy fraction $q=0.11$ is the ideal limit at full occupancy. Simulations evaluate $q$ from the local concentration.}\label{inputs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Quantity & Symbol & Value\\\midrule
+Young's modulus, Poisson ratio & $E,\nu$ & 210 GPa, 0.30\\
+Yield strength, hardening modulus & $\sigma_y,H_k$ & 448 MPa, 2 GPa\\
+Fracture energy, length scale & $G_0,\ell$ & 173 N/mm, $20\um$\\
+Residual stiffness, air threshold & $k,T_0$ & $10^{-7}$, 720.83 MPa\\
+Hydrogen sensitivity & $\chi$ & 0.89\\
+Temperature, partial molar volume & $T,V_H$ & 293 K, 2 cm$^3$/mol\\
+Diffusivity & $D$ & 0.0127 mm$^2$/s\\
+Concentration, conversion factor & $C_{\rm env},\kappa_C$ & 0.01717 wppm, $5.54\times10^{-5}$ wppm$^{-1}$\\
+Binding energy & $E_b$ & 60 kJ/mol, also 40 and 45\\
+Radial spacing in the fine region & $h$ & $10\um$, also $5\um$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Time and length scales}
+The hydrogen cases prescribe $C_{\rm env}$ directly. The pressure field in the input file is inactive when this value is set. At the reference concentration, $E_b=60$~kJ/mol gives $\theta=0.999979$. This deliberately approaches saturation to isolate the threshold effect. The dimensionless frequency is $f w^2/D=0.37$ with $w=0.010$~mm, giving $f=46.99$~Hz for the specified diffusivity. Changing $D$ while keeping this dimensionless frequency fixed would change the physical frequency. At 1~Hz, the same $w$ and $D$ give $fw^2/D=0.00787$. Matching the load ratio alone therefore leaves a factor of about 47 in this transport parameter relative to the X65 gas test~\cite{ronevich,zafra}.
+
+The mesh has 48 angular divisions concentrated towards the ligament, uniform radial spacing out to 0.6~mm and 30 geometrically spaced rings beyond it. The base mesh contains 4,320 bilinear quadrilaterals and 4,411 nodes. We use four quadrature points per element and an element-averaged volumetric strain. We vary the radial and angular discretisations separately. The length $\ell$ remains fixed.
+
+\subsection{Initial states and controlled comparisons}
+The first series starts with zero fatigue history, a traction-free crack face and an undamaged ligament. The second starts from a saved air state at $N_0=20\,387$, with tip position $a_0=33.280\um$. The stored displacements, plastic strain, backstress, damage, $\mathcal H$ and previous fatigue driver are carried over. We vary only the transfer of $\ab$ when comparing initialisations for the same hydrogen condition.
+
+For the repeated-cycle comparisons, the archived hydrogen runs multiply the air history by 0.33166 for the fixed threshold and 0.03648 for the scaled threshold. These rounded values approximate $s_\zeta$ in Eq.~\eqref{map}. As a result, these runs test how well a deliberately aligned state persists. The series starting at zero history supplies a separate check for both threshold choices.
+
+We also compare F, I and R without rescaling the air history. First, we hold $\mathcal H$ and the air fatigue history fixed and vary uniform $q$ from 0.11 to 1 in steps of 0.01. At each value we compare clipping with constrained minimisation as described in Section~\ref{vi}. Second, we resume the coupled calculation for exactly one cycle without skipping any steps. The three runs use the same initial fields and boundary conditions. Only the argument of $F$ changes. We save the full nodal damage field for each comparison. The longer cyclic records use the original fixed and scaled formulations only.
+
+\subsection{Damage updates and skipped cycles}
+The primary calculations use four load steps per cycle. Appendix~\ref{resolution} examines smaller steps. At the peak, mechanics and damage alternate until the maximum change in nodal damage is below $10^{-4}$, with a limit of 200 passes for the original runs. The refinement calculations reject any update that reaches its limit without satisfying the tolerance (Appendix~\ref{gridcheck}). Each trial mechanical solve starts from the plastic state at the beginning of that step. The solver then recomputes equilibrium at the updated damage, advances Eq.~\eqref{history} and solves transport by backward Euler with a lumped mass matrix. The peak damage calculation thus uses the concentration and fatigue history available before the peak step is committed.
+
+Cycle jumps reduce the cost of the long intervals between crack advances. Heinzmann et al.~\cite{jump} discuss adaptive jumps based on a global monitoring variable. Here the control is local. For a candidate jump of $m$ cycles, the solver extrapolates the latest history increment $\delta\ab$ and estimates damage without its gradient term,
+\begin{equation}
+ d_{\rm loc}(m)=\frac{2\mathcal H}{2\mathcal H+
+ qG_0 F\big((\ab+m\delta\ab)/T_q\big)/\ell}.
+\end{equation}
+In the documented solver the reference target rise is 0.05 at active quadrature points with $d_{\rm loc}(0)<0.9$. A second restriction uses the measured maximum nodal change over the last cycle. A jump requires at least two skipped cycles, a preceding advance below $\ell/8$ and no jump immediately before the resolved cycle. During the jump the solver updates damage once and advances diffusion under cycle-mean stress. It does not integrate a new plastic history for each skipped cycle. This approximation can affect the approach to a burst even if the burst itself is resolved.
+
+\subsection{Matched calculations from zero history}\label{matchgrid}
+The effect of refining a hydrogen calculation can be obscured if the air calculation retains a different mesh. We therefore repeat all three histories, air, F and R, with the same numerical settings within each group. Each run starts with zero damage and no accumulated fatigue. It ends when the recorded position first reaches or exceeds $250\um$. We vary one setting at a time from the reference values of $h=10\um$, 48 angular divisions, four load steps and a local damage increment limit of 0.05. We halve $h$, double the steps or halve the increment limit. We also run a separate check without skipped cycles through the first event for R.
+
+To check the effect of crack preparation on the switch, we generate an air state for each group. A fifth calculation increases the angular divisions from 48 to 72 at the reference radial spacing. We limit the final jump to cycle 20,386 and resolve cycle 20,387 explicitly. We then duplicate the entire state for F, I and R and resume each for one cycle. The fields remain on their original mesh. We match the number of air cycles and allow the contour position to vary. Any difference between settings therefore includes the effect of discretisation on the air history itself.
+
+\subsection{Passage times for discontinuous growth records}
+We report the tip $a$ as the last crossing of $d=0.95$ on the ligament, interpolated from the furthest node with $d>0.95$ to the next node. If no node exceeds 0.95, we set $a=0$. This convention tracks the front of a damaged zone without testing connectivity (Section~\ref{contour}). Let $n_i$ be elapsed cycles since the chosen start, $a_i$ the recorded tip and $z$ an absolute target position. Define
+\begin{equation}
+ P(z)=\min\{n_i:a_i\ge z\},\quad
+ A(z)=P_{\rm air}(z)/P_{\rm H}(z).
+ \label{passage}
+\end{equation}
+A single burst can pass many targets. Interpolating the cycle count through that burst would assign different fractional cycles to positions reached in the same recorded step. We retain the discrete event time. For a window $[l,u]$ reached in both runs, we compute
+\begin{equation}
+ \overline P_{l,u}=\frac{1}{u-l}\int_l^u P(z)\,\dd z,\quad
+ A_{l,u}=\frac{\overline P^{\rm air}_{l,u}}{\overline P^{\rm H}_{l,u}} .
+ \label{average}
+\end{equation}
+The ratio compares mean waiting times from the selected start. It includes the time before reaching $l$. A traversal time would instead subtract $P(l)$ from $P(u)$. We use $100$--$450\um$ for precracked runs and $100$--$250\um$ for zero-history comparisons because the latter air record stops at $270.46\um$. Appendix~\ref{audit} gives the discrete quadrature and alternate windows.
+
+\section{Results}
+\subsection{Resistance across the precracked field}
+We first hold $d$, $\mathcal H$ and the mechanical state at their stored air values and prescribe a uniform $q=0.11$. This isolates the algebraic effect of changing $\ab$. For quadrature points $i$ with physical area weights $w_i$, define the crack-surface energy per unit thickness and its normalised contributions in air by
+\begin{equation}
+\begin{gathered}
+\gamma_i=\frac{d_i^2}{2\ell}+\frac{\ell}{2}|\nabla d_i|^2,\\[2pt]
+ S(G_d)=\sum_i w_i G_{d,i}\gamma_i,\quad
+ W_i=\frac{w_iG_0F(x_i)\gamma_i}{S(G_0F(x))}. \label{surface}
+\end{gathered}
+\end{equation}
+The $W_i$ sum to one. They give greater weight to points that contribute more to the crack-surface term in the air state. The ratio $S(G_d)/S(G_0F(x))$ compares two coefficients on the same field. It does not measure work dissipated during a change of environment.
+
+Only 0.97\% of the air crack-surface energy comes from points below $x_*=5.03$, where exact matching is impossible. A further 46.79\% lies between $x_*$ and $40.30$, where a match exists but the omitted offset exceeds 5\% of $s_\zeta x$. The remaining 52.24\% lies above that range (Fig.~\ref{check}a). The maximum history exceeds $81T_0$, yet almost half of the weighted field falls outside the 5\% criterion.
+
+For a diagnostic transfer we set $y$ by Eq.~\eqref{map} above $x_*$ and choose $y=q^\zeta x/x_*$ below it. This continuous construction gives $G_d/G_0=\min(F(x),q)$ everywhere. It minimises the absolute coefficient mismatch at every point. It changes the stored loading history and therefore serves as a numerical control.
+\fig{checkpoint}{The air state at cycle 20,387. (a) Cumulative fraction of the air crack-surface energy versus normalised history. (b) Damage along the ligament after one solution of Eq.~\eqref{damage} with $\mathcal H$ fixed. The horizontal line marks $d=0.95$. Rescaled and air curves nearly coincide at this scale.}{check}
+
+\subsection{Effect of resistance errors on the damage field}
+An energy comparison at fixed damage need not capture the full change in the damage solution. We can bound that change for the linear subproblem before nodal projection. For a positive coefficient $G$, define
+\begin{equation}
+\begin{gathered}
+\mathcal D v=(v/\sqrt{\ell},\sqrt{\ell}\,\nabla v),\\[2pt]
+ B_G(u,v)=\int_\Omega\big[G\,\mathcal D u\cdot\mathcal D v+2\mathcal H uv\big]\,\dd\Omega .
+\end{gathered}
+\end{equation}
+Write $G_a$ and $G_h$ for the air and hydrogen coefficients, including fatigue, and let $u_a$ and $u_h$ solve the weak form of Eq.~\eqref{damage} with the same $\mathcal H$. Subtracting the equations and testing with $e=u_h-u_a$ gives
+\begin{equation}
+ B_{G_h}(e,e)=\int_\Omega(G_a-G_h)\,\mathcal D u_a\cdot\mathcal D e\,\dd\Omega .
+\end{equation}
+Insert the factors $1/\sqrt{G_h}$ and $\sqrt{G_h}$ on the right and apply the Cauchy--Schwarz inequality. Since $\int_\Omega G_h|\mathcal D e|^2\,\dd\Omega\le B_{G_h}(e,e)$, division by the square root of the latter yields, for $J_a=\int_\Omega G_a|\mathcal D u_a|^2\,\dd\Omega>0$,
+\begin{equation}
+ \underbrace{\sqrt{\frac{B_{G_h}(e,e)}{J_a}}}_{\text{relative change}}
+ \ \le\
+ \underbrace{\left[\frac{1}{J_a}\int_\Omega
+ \frac{(G_a-G_h)^2}{G_h}|\mathcal D u_a|^2\,\dd\Omega\right]^{1/2}}_{\text{bound from the air solution}} .
+ \label{bound}
+\end{equation}
+For $e=0$ the inequality holds directly. The same derivation applies to the discrete equations with positive quadrature weights.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Check of Eq.~\eqref{bound} using the unprojected air solution at the precrack. The norm on the left depends on the hydrogen coefficient in each row.}\label{bounds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+History transfer & Relative change & Upper bound\\\midrule
+Proportional & 0.2034 & 0.2149\\
+Local matching & 0.1653 & 0.1669\\
+Retained, fixed threshold & 1.3475 & 2.6835\\
+Retained, scaled threshold & 3.8821 & 26.5847\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+The bound depends on the square of the coefficient mismatch divided by the remaining coefficient. A small region with severe loss of resistance can therefore contribute appreciably even when the average loss in Eq.~\eqref{surface} is small. For the local matching control all contributions come from the region $x<x_*$. The estimate becomes loose for retained history with a scaled threshold. It concerns a single unrestricted linear solve. It supplies no bound on tip motion after projection or on the number of cycles to failure.
+
+\subsection{Enforcing irreversibility in the linear solve}\label{vi}
+The bound also applies when the lower and upper limits on damage are imposed within the solve. This distinction matters because clipping an unconstrained solution need not minimise the energy under those limits. Let $K$ be the set of nodal fields satisfying $d_{\rm old}\le v\le1$. For the same fixed $\mathcal H$ and the same $K$ in both environments, write $L(v)=\int_\Omega 2\mathcal H v\,\dd\Omega$. The two minimisers satisfy
+\begin{equation}
+\begin{gathered}
+B_{G_j}(u_j,v-u_j)\ge L(v-u_j)\\[2pt]
+ \quad\text{for all }v\in K,\quad j\in\{a,h\}.
+\end{gathered}
+\end{equation}
+Take $v=u_h$ in the air problem and $v=u_a$ in the hydrogen problem. With $e=u_h-u_a$, the two inequalities give
+\begin{equation}
+\begin{gathered}
+B_{G_h}(e,e)\le (B_{G_a}-B_{G_h})(u_a,e)\\[2pt]
+ =\int_\Omega(G_a-G_h)\,\mathcal D u_a\cdot\mathcal D e\,\dd\Omega .
+\end{gathered}
+\end{equation}
+The same weighted Cauchy--Schwarz argument gives Eq.~\eqref{bound}, now with the constrained air solution in $J_a$ and in the integrand. This extension requires a common admissible set. Once the two damage histories diverge, using one solution as a test field in the other problem may no longer be admissible.
+
+We checked the calculation with a primal--dual active set method, an approach used for irreversible phase-field fracture by Heister et al.~\cite{heister}. For the assembled system $Au=b$, let $D_A$ denote the diagonal matrix of $A$ and $\Pi_K$ nodal clipping. Each iteration fixes the nodes at which $u-D_A^{-1}(Au-b)$ lies at or beyond a bound, then solves for the remaining nodes. We require
+\begin{equation}
+ \|u-\Pi_K[u-D_A^{-1}(Au-b)]\|_\infty<10^{-11}.
+\end{equation}
+\begin{table}[!tb]
+\footnotesize
+\caption{Constrained damage update at the saved air state. The first two columns compare with nodal clipping. The last two evaluate Eq.~\eqref{bound} for constrained solutions.}\label{vitable}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Treatment & $\max|\delta d|$ & $|\delta a|$ ($\mu$m) & Relative change & Bound\\\midrule
+Air & $2.74\times10^{-5}$ & 0.000355 & 0 & 0\\
+Proportional & $3.40\times10^{-5}$ & 0.000024 & 0.2034 & 0.2149\\
+Local matching & $2.32\times10^{-5}$ & 0.000298 & 0.1653 & 0.1670\\
+Retained, fixed & $2.00\times10^{-6}$ & 0.000009 & 1.3475 & 2.6835\\
+Retained, scaled & $3.03\times10^{-3}$ & $<10^{-9}$ & 3.8820 & 26.5847\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+All five solves reached the tolerance in one to four active set updates. The largest change in the reported tip was below $0.0004\um$. These differences measure agreement of two algorithms on one mesh. They give no estimate of the spatial accuracy of the tip. The cyclic calculations retain the original nodal clipping rule.
+
+
+\subsection{One damage update at fixed mechanical history}
+Table~\ref{frozen} reports the coefficient change and the result of solving Eq.~\eqref{damage} once, with the original damage as the lower bound. Proportional transfer leaves 88.75\% of the air crack-surface energy. The continuous local match leaves 99.44\%. The difference measures the effect of the finite-history offset in a spatially nonuniform state.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Frozen-field comparison at uniform $q=0.11$. The energy ratio uses the field before the solve. The last two columns describe the projected field after the solve. The air row is a numerical control.}\label{frozen}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Treatment of the air history & $S/S_{\rm air}$ & $\max(d_{\rm new}-d)$ & Tip ($\mu$m)\\\midrule
+Air, unchanged & 1.00000 & $3.80\times10^{-6}$ & 33.280\\
+Proportional transfer, either threshold & 0.88750 & 0.02075 & 33.588\\
+Local matching, either threshold & 0.99437 & 0.00323 & 33.280\\
+Retained history, fixed threshold & 0.11000 & 0.50204 & 47.497\\
+Retained history, scaled threshold & 0.00154 & 0.92817 & 240.341\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+Retaining the accumulated history at fixed threshold multiplies every coefficient by $q$. With the scaled threshold, points already on the decreasing branch also experience a change in the argument of $F$. For large $x$ the ratio $q F(x/q)/F(x)$ approaches $q^3=0.001331$. The large response in Fig.~\ref{check}b therefore follows directly from applying the new threshold retrospectively to the entire air history.
+
+\subsection{Response after mechanical redistribution}
+We next advance the coupled solver from the same checkpoint through cycle 20,388 with the concentration and transport parameters in Table~\ref{inputs}. This allows stress redistribution and further plastic flow. Repeating the air and two proportional restarts reproduces the stored tip positions to within $10^{-10}$~mm. Both proportional restarts require five peak passes and advance the tip by about $0.31\um$. Both local matching controls require two passes and give zero recorded advance. Submicrometre differences in the interpolated tip are well below the radial mesh spacing.
+
+With the fixed threshold and retained history, 20 peak passes move the outermost $d=0.95$ crossing from 33.280 to $124.006\um$, an advance of $90.73\um$. The frozen calculation gave only $14.22\um$ of advance for this case. This comparison illustrates how much the result can change once stresses redistribute around the damaged region.
+
+With the scaled threshold and retained history, the peak iteration converges in 85 passes. The crossing reaches $240.367\um$, an advance of $207.09\um$. Here the coupled response is close to the frozen advance of $207.06\um$. Thus the frozen solve identifies the larger initial response in the scaled case, but it does not predict the size of the redistribution effect for the fixed threshold. Both retained-history advances exceed the $5\um$ event criterion on the very first cycle. Under proportional transfer neither does.
+
+None of these transfers represents the gradual ingress of gas into an initially hydrogen-free specimen; the specified hydrogen concentration is already present throughout the domain when the coupled step starts. Section~\ref{transient} removes that idealisation by starting from $C_0=0$ in the interior at two loading frequencies.
+
+\subsection{Damage contours and crack continuity}\label{contour}
+A first check on the meaning of the reported tip is to examine the ligament before any restart. In the stored air state, damage at positions 0, 10, 20 and $30\um$ is 0.185, 0.658, 0.99996 and 1.000, respectively. The portion of the ligament above 0.95 is separated from the original crack origin along this line. The crossing at $33.28\um$ locates the forward edge of a highly damaged zone. This observation alone cannot establish a connected traction-free crack of that length.
+\fig{contours}{(a) The first nine nodes on the ligament in the stored air state. The dashed line marks $d=0.95$. (b) Movement of the last crossing after the frozen damage update for 91 cutoffs between 0.90 and 0.99. Each cutoff is used for both the initial and final position.}{contours}
+For the frozen update with retained history, changing the cutoff from 0.90 to 0.99 reduces the apparent advance from 20.17 to $9.87\um$ with the fixed threshold and from 249.62 to $130.68\um$ with the scaled threshold. At all 91 sampled cutoffs the latter movement is larger. Thus the ranking is stable in this test, even though its absolute values are sensitive to the definition of the tip.
+
+To compare the fields without choosing a damage level, we integrate the damage increase along a common segment containing the observed crossings. With $s$ the distance from the original tip,
+\begin{equation}
+ I_d=\int_0^{300\um}\big[d_{\rm new}(s)-d_{\rm old}(s)\big]\,\dd s .
+\end{equation}
+Trapezoidal integration is exact for the piecewise-linear trace. With the mechanical fields held fixed and the history retained, $I_d$ is $90.89\um$ at fixed threshold and $220.36\um$ at scaled threshold. The proportional and local matching controls give $3.54\um$ and $0.013\um$. This integral measures damage distributed over a stated segment. It has dimensions of length but does not represent a physical crack extension.
+
+The archived cyclic records retain only the original cutoff. We can examine other cutoffs on the newly saved first-cycle fields, but cannot reconstruct alternate passage times for all later cycles.
+
+\subsection{Response to exposure before further loading}
+We next keep the driving fields fixed and vary the retained energy fraction (Fig.~\ref{switch}a). At $q=1$ the constrained update moves the crossing by less than $0.001\um$. As $q$ decreases, the movement first exceeds $5\um$ between 0.47 and 0.46 for F and I, and between 0.78 and 0.77 for R. Both numerical treatments of irreversibility give the same brackets. Across the sweep they differ by less than $0.00036\um$ in contour movement and $0.0036\um$ in $I_d$. The brackets depend on the initial fields, mesh and chosen event size. They are not material thresholds.
+
+\fig{switch}{Exposure at fixed mechanical history. Panels (a) and (b) show the damage integral and maximum damage on the original crack face after one constrained update. The two dots bracket the crossing of 0.95. Panels (c) and (d) show the upper half of the near-tip field. The short black line marks the original crack face. Orange denotes $d>0.95$.}{switch}
+
+The $5\um$ event criterion can be satisfied well before the region with $d>0.95$ reaches the original crack face. We take the last ligament node above the cutoff and test whether a chain of mesh edges with both endpoints above the cutoff connects it to that face. Linear interpolation along each edge makes such a chain sufficient for connection. Conversely, if every node on the face lies below the cutoff, no continuous path above it can reach the face. In other cases the edge test alone is inconclusive.
+
+For R, at all sampled fractions from 0.11 to 0.22, an edge path connects the outer zone to the face. At $q=0.23$ and above, the entire face lies below the cutoff (Fig.~\ref{switch}b). For F and I, the maximum on the face remains below 0.526 throughout. Both solvers agree. A connected damage field alone cannot prove physical separation.
+
+\subsection{Weighting only the new increments}
+With four load steps per cycle, only one new increment enters the history before the first peak. All three runs give the same field of $q_p$, ranging from 0.110016 to 0.110021. Rule I moves the outer crossing by $90.91\um$ in 19 peak passes (Table~\ref{resume}). The change from F is $0.18\um$, well below the $10\um$ node spacing. The integral $I_d$ falls from 116.15 to $116.00\um$. The two measures therefore give opposite rankings for this small difference. Applying the same reduced threshold to the air history as well gives the much larger movement of $207.09\um$ under R. Across all 91 cutoffs, R moves the contour between 69.18 and $157.83\um$ farther than I.
+
+We repeated the connectivity test on the coupled fields. The maximum damage on the original crack face was 0.185 before exposure and approximately 0.5253 after one cycle with F or I. No path with $d>0.95$ can reach that face in any of these three fields. This check also excludes paths that leave the ligament.
+\begin{table}[!tb]
+\footnotesize
+\caption{First resumed cycle with four steps. The first three numerical columns show movement of the last crossing at each cutoff. The final column gives the integral of the damage increase. All lengths are in micrometres.}\label{resume}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+History rule & $d=0.90$ & $d=0.95$ & $d=0.99$ & $I_d$\\\midrule
+Fixed & 91.45 & 90.73 & 90.15 & 116.15\\
+Incremental & 91.81 & 90.91 & 90.18 & 116.00\\
+Retrospective & 249.64 & 207.09 & 159.36 & 221.31\\
+\bottomrule
+\end{tabular*}
+\end{table}
+Under R, every ligament node from the origin to $240\um$ exceeds the cutoff. The smallest value along this segment is 0.95034 at the last node.
+
+With 8, 16, 32 and 64 steps, rule I gives movements of 91.066, 91.129, 91.137 and $91.136\um$, respectively. At 64 steps, F and R give 90.744 and $207.049\um$ (Appendix~\ref{resolution}). Refining the load steps preserves the large separation between I and R in this first cycle. These runs share the same spatial mesh and the same air checkpoint.
+
+\subsection{Switching after independently prepared air states}\label{fresh}
+To verify that the separation between F, I and R does not depend on a single air checkpoint or discretisation, we grow five independent air states from zero history to cycle 20,387 under the matched settings of Section~\ref{matchgrid}, then duplicate each state on its native mesh and apply the coupled hydrogen switch for one cycle without cycle jumps.
+
+\begin{table*}[!tb]
+\small
+\caption{First cycle after 20,387 cycles in air. Each row uses an air state grown with the stated settings. Each variant changes one of the reference settings of $h=10\um$, 48 angular divisions, four load steps and a jump limit of 0.05. All lengths are in micrometres.}\label{resumemesh}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& Initial & \multicolumn{3}{c}{Movement at $d=0.95$} & Difference & \multicolumn{3}{c}{Damage integral $I_d$}\\
+\cmidrule(lr){3-5}\cmidrule(l){7-9}
+Setting & position & F & I & R & R minus I & F & I & R\\\midrule
+Reference & 32.73 & 91.02 & 91.21 & 205.99 & 114.78 & 116.52 & 116.65 & 222.82\\
+$h=5\um$ & 31.91 & 91.87 & 91.93 & 208.47 & 116.54 & 119.38 & 119.41 & 223.37\\
+72 divisions & 32.46 & 90.33 & 90.62 & 205.67 & 115.05 & 116.14 & 116.32 & 223.12\\
+8 steps & 32.43 & 91.10 & 91.14 & 207.07 & 115.93 & 116.64 & 116.78 & 222.16\\
+Limit 0.025 & 33.25 & 91.25 & 90.86 & 205.84 & 114.98 & 116.49 & 116.37 & 222.47\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The fresh reference calculation reaches $32.73\um$ before the switch, compared with $33.28\um$ in the archive. Rule I then moves the contour by $91.21\um$ and R by $205.99\um$. Halving the radial spacing gives $91.93\um$ and $208.47\um$, respectively. The extra movement under R relative to I ranges from $114.78$ to $116.54\um$ (Table~\ref{resumemesh}). Tightening the limit on cycle jumps reverses the order of F and I. The largest difference between F and I is less than $0.4\um$. The change in sign precludes a reliable ranking of these rules.
+
+\fig{regrown}{(a) Ligament profiles for the newly prepared reference state and the first resumed cycle. Circles denote rule I. The dotted horizontal line marks $d=0.95$. (b) Movement under R minus movement under I, evaluated at 91 cutoffs. The shaded band spans the five numerical settings in Table~\ref{resumemesh}. It measures sensitivity to the settings, without assigning probabilities to them.}{regrown}
+
+The separation also appears in the fields (Fig.~\ref{regrown}). Across all five settings, $I_d$ under R exceeds that under I by at least $103.9\um$. For every setting and cutoff examined, R moves the contour at least $67.5\um$ farther than I. At $d=0.95$ an edge path connects the outer zone to the original face under R in every case. On the finer radial mesh the minimum damage along the best edge path is 0.9503, only slightly above the cutoff. Under F and I the maximum damage on the face never exceeds 0.536.
+
+\subsection{Transient hydrogen ingress from a hydrogen-free interior}\label{transient}
+All switches above impose unit normalised concentration throughout the ligament before the first hydrogen load step. To test whether gradual uptake eliminates or merely delays the separation between F, I and R, we restart from the freshly prepared reference air state (cycle 20,387, tip $32.73\um$) with $C=0$ everywhere in the interior and enforce $C=C_{\rm env}\exp(\beta\sigma_h)$ only on the crack face, outer arc and active broken boundary ($d>0.95$). We integrate five resolved cycles without cycle jumps at two frequencies: the baseline $f=46.99$~Hz ($fw^2/D=0.37$) and the gaseous-test frequency $f=1.0$~Hz ($fw^2/D=0.00787$, matching Ref.~\cite{ronevich,zafra}). As a solver check, the pre-saturated $C_0=1$ one-cycle benchmark reproduces the reference row of Table~\ref{resumemesh} identically ($91.02$, $91.21$ and $205.99\um$ for F, I and R).
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Five-cycle transient-ingress switch from $C_0=0$ in the interior (starting from the fresh reference air state at $32.73\um$). $\Delta a_1$ and $\Delta a_5$ give $d=0.95$ contour movement ($\mu$m) after cycles 1 and 5; $I_{d,5}$ is the ligament damage integral ($\mu$m), $C_{100}$ is normalised concentration at $100\um$ after cycle 5, and $d_{\rm edge}$ is the widest-path edge connectivity level.}\label{transtab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Frequency & Rule & $\Delta a_1$ & $\Delta a_5$ & $I_{d,5}$ & $C_{100}$ & $d_{\rm edge}$\\\midrule
+1.0~Hz & F & 90.57 & 90.58 & 115.89 & 1.000 & 0.485\\
+1.0~Hz & I & 90.57 & 90.58 & 115.99 & 1.000 & 0.486\\
+1.0~Hz & R & 203.19 & 205.99 & 222.58 & 1.000 & 0.957\\\midrule
+46.99~Hz & F & 13.58 & 13.76 & 77.82 & 0.118 & 0.485\\
+46.99~Hz & I & 13.58 & 13.76 & 77.84 & 0.118 & 0.485\\
+46.99~Hz & R & 60.29 & 229.35 & 223.80 & 1.000 & 0.951\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\fig{transient}{Transient-ingress air-to-hydrogen switch starting from $C_0=0$ in the interior (fresh reference air state, $32.73\um$). (a) Movement of the outer $d=0.95$ contour over five resolved cycles at $1$~Hz and $46.99$~Hz; dotted lines mark the pre-saturated cycle-1 baselines for I ($91.21\um$) and R ($205.99\um$). (b) Ligament damage profiles at cycle 5 for $1$~Hz (F and I coincide to within $10^{-3}$).}{transient}
+
+Two distinct transport regimes emerge (Table~\ref{transtab} and Fig.~\ref{transient}). At $1.0$~Hz, the diffusion length within the first quarter-cycle exceeds the damaged ligament: $C/C_{\rm env}$ at $100\um$ already reaches unity by the end of cycle 1. Consequently, starting from $C_0=0$ recovers more than 98.6\% of the pre-saturated jump immediately on cycle 1 ($90.57\um$ under F and I; $203.19\um$ under R) and matches the pre-saturated R advance to within $0.001\um$ by cycle 2 ($205.99\um$). Over five cycles, F and I remain virtually indistinguishable ($I_d=115.89$ versus $115.99\um$) and disconnected from the original crack face ($d_{\rm edge}\le 0.486$), whereas R establishes an edge-connected $d>0.95$ zone ($d_{\rm edge}=0.957$) on cycle 1.
+
+At $46.99$~Hz, uptake across the ligament is strongly diffusion-limited under F and I: $C/C_{\rm env}$ at $100\um$ rises from $0.006$ on cycle 1 to only $0.118$ on cycle 5, limiting contour movement to $13.58\um$ initially and $13.76\um$ after five cycles ($I_d$ growing gradually from $31.73$ to $77.84\um$). Under R, however, retrospective reweighting of the near-tip air history triggers a $60.29\um$ connected advance on cycle 1 ($d_{\rm edge}=0.994$), shifting the $d>0.95$ Dirichlet hydrogen boundary deeper into the ligament ($C/C_{\rm env}$ at $100\um$ reaches $0.547$ on cycle 1 and $1.000$ on cycle 2). This moving-boundary feedback drives the R contour to $151.07\um$ on cycle 2, $218.23\um$ on cycle 3 and $229.35\um$ on cycle 5 ($I_d=223.80\um$), exceeding even the pre-saturated single-cycle jump through cumulative stress redistribution and widening the five-cycle R-minus-I separation to $215.59\um$. Gradual hydrogen ingress therefore does not suppress the retrospective-history jump; at service-relevant gaseous test frequencies ($1$~Hz) it reproduces the pre-saturated separation almost immediately, and at higher frequencies it amplifies the contrast between R and I through coupled moving-boundary transport.
+
+\subsection{Contour movement from zero fatigue history}
+We identify a burst when the outer crossing moves forward by more than $5\um$ between consecutive records. In the archived series the first three bursts occur at comparable positions in air and hydrogen (Table~\ref{virgin}). On the base mesh the ratios of the waiting times for successive events are 29.34, 29.05 and 26.93. Their variation is visible after the hydrogen cycle axis is multiplied by the local scale of 27.41 (Fig.~\ref{traces}a).
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Archived zero-history series at $\dk=10\ku$. Each pair gives the cycle count and the tip position in micrometres immediately after the event. The two hydrogen runs use the scaled threshold.}\label{virgin}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Event & Air, $h=10\um$ & Hydrogen, $h=10\um$ & Hydrogen, $h=5\um$\\\midrule
+1 & 15,197 \quad 32.83 & 518 \quad 32.09 & 498 \quad 31.50\\
+2 & 27,513 \quad 144.41 & 942 \quad 141.73 & 900 \quad 132.71\\
+3 & 40,386 \quad 270.46 & 1,420 \quad 268.69 & 1,366 \quad 258.07\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+The archived mean passage times over $100$--$250\um$ are 36,527.8 cycles in air and 1,286.4 in hydrogen on the base mesh, a ratio of 28.40. With finer radial spacing the hydrogen mean falls to 1,263.5 cycles. Keeping the coarse air result would give a ratio of 28.91. We therefore recompute the numerator and denominator together.
+
+\subsection{Numerical sensitivity of passage times}\label{matchedtime}
+The fresh reference histories reach the first burst at 15,133 cycles in air, 4,750 under F and 518 under R. Dividing the air count by the corresponding hydrogen counts gives 3.19 and 29.21. The mean passage times over $100$--$250\um$ are 36,665.7, 11,662.5 and 1,286.4 cycles. These simulations use no history multiplier.
+
+\begin{table*}[!tb]
+\small
+\caption{Matched histories from zero initial damage and fatigue history. The first six numerical columns give cycles. The final two divide the mean air time by the corresponding mean hydrogen time. Each mean covers $100$--$250\um$.}\label{matched}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{First burst}&\multicolumn{3}{c}{Mean passage time}&\multicolumn{2}{c}{Ratio of means}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Setting & Air & F & R & Air & F & R & Air / F & Air / R\\\midrule
+Reference & 15,133 & 4,750 & 518 & 36,665.7 & 11,662.5 & 1,286.4 & 3.144 & 28.502\\
+$h=5\um$ & 14,452 & 4,523 & 498 & 35,752.4 & 11,307.6 & 1,263.5 & 3.162 & 28.296\\
+8 steps & 14,994 & 4,690 & 516 & 36,503.7 & 11,559.1 & 1,291.2 & 3.158 & 28.271\\
+Limit 0.025 & 15,238 & 4,793 & 523 & 36,619.0 & 11,597.9 & 1,279.1 & 3.157 & 28.628\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Halving the radial spacing reduces the mean passage time by 2.49\% in air and 1.78\% under R. The air-to-R ratio falls from 28.502 to 28.296 (Table~\ref{matched}). Across all three refinements, the largest relative changes in the ratios are 0.57\% for F and 0.81\% for R. Each ratio combines two passage times. Similar changes in those times can cancel on division, so a stable ratio alone does not demonstrate convergence of either trajectory. For example, resolving every cycle under R delays the first burst from cycle 518 to 540 (Appendix~\ref{skipcheck}).
+
+\fig{histories}{Outer contour position against elapsed cycles multiplied by 1 for air, 3.015 for the fixed threshold and 27.410 for the scaled threshold. Dots mark the ends of the records. Panel (a) starts at zero history. Panel (b) starts from the air precrack with proportional transfer. The stepped lines show the last stored position between observations.}{traces}
+
+\subsection{Passage times after proportional transfer}
+With the precrack, all three primary runs contain four bursts. The first waiting time is sensitive to the transfer. The next three intervals give ratios between 3.06 and 3.11 for the fixed threshold and between 27.26 and 28.18 for the scaled threshold (Table~\ref{intervals}). In Fig.~\ref{traces}b the rescaled records remain close over the observed growth. Because the initial histories already contain the scaling factors, this comparison gives weaker evidence for the cycle scales than the zero-history series.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Elapsed cycles between successive bursts after the restart at $\dk=10\ku$. The first interval starts at the saved air state. Ratios compare equal event numbers.}\label{intervals}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Interval & Air & Fixed & Scaled & Air / fixed & Air / scaled\\\midrule
+Start to 1 & 7,126 & 2,053 & 251 & 3.47 & 28.39\\
+1 to 2 & 12,873 & 4,137 & 470 & 3.11 & 27.39\\
+2 to 3 & 12,841 & 4,168 & 471 & 3.08 & 27.26\\
+3 to 4 & 12,683 & 4,147 & 450 & 3.06 & 28.18\\\midrule
+Total & 45,523 & 14,505 & 1,642 & 3.14 & 27.72\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\subsection{Sensitivity to the target crack position}
+At $z=150\um$ the first burst in the scaled case reaches $150.73\um$. The first air burst reaches only $144.41\um$, and the tip remains below the target until the second burst. The resulting ratio is $19\,999/251=79.68$ by Eq.~\eqref{passage}. Moving the target to $200\um$ puts both records on the second event, giving $19\,999/721=27.74$. No model input changed. The spike arises because the target falls between two slightly different landing positions.
+\fig{targets}{First-passage ratios for 351 positions spaced $1\um$ apart on the precracked ligament. Dashed lines give $A_\zeta$. A narrow spike indicates that the same target selects different burst numbers. The vertical scales differ.}{positions}
+
+\subsection{Mean passage times and changes in loading}
+Averaging passage times across the ligament reduces the influence of a target that happens to lie between two landing positions. Table~\ref{windows} gives the ratios of the means. With the primary loading and the 60~kJ/mol occupancy parameter, changing the threshold increases the ratio from 3.22 to 28.66. Across five choices of window the respective ranges are 3.21--3.28 and 28.44--28.75 (Appendix~\ref{audit}). The separation between the two models is much larger than the variation across those windows.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Mean first-passage times in cycles over $100$--$450\um$ after the precrack. $m_0$ is the multiplier applied to $\ab$ at restart. The loading range is in MPa$\sqrt{\mathrm{m}}$ and $E_b$ in kJ/mol.}\label{windows}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllrrrr@{}}
+\toprule
+$\dk$ & Threshold & $E_b$ & $m_0$ & Air & Hydrogen & $A_{100,450}$\\\midrule
+10 & Fixed & 60 & 0.33166 & 26,943.5 & 8,362.6 & 3.22\\
+10 & Scaled & 60 & 0.03648 & 26,943.5 & 940.3 & 28.66\\
+15 & Scaled & 60 & 0.03648 & 12,053.5 & 424.7 & 28.38\\
+10 & Scaled & 45 & 0.03890 & 26,943.5 & 1,033.0 & 26.08\\
+10 & Scaled & 40 & 0.05520 & 26,943.5 & 1,692.8 & 15.92\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+At $\dk=15\ku$ the air and hydrogen runs both start from the air state prepared at $\dk=10\ku$. Increasing the loading range reduces the absolute waiting times substantially while the scaled-threshold ratio changes by about 1\%. These two load levels share an initial state. They cannot establish a general dependence on $\dk$.
+
+At 45 and 40~kJ/mol, the occupancies evaluated at $C_{\rm env}$ fall to 0.9901 and 0.9278. The corresponding retained energy fractions are 0.1188 and 0.1742. Substitution of those environmental values into Eq.~\eqref{scale} gives 24.42 and 13.75. The computed ratios are larger. The local stress changes the concentration, and the two restarts also use different history multipliers. This comparison therefore combines the effect of binding energy with the effect of initialisation.
+
+\subsection{An alternative measure of growth}
+The mean passage time includes the initial waiting period. To remove it, consider the cycles required to travel from 100 to $450\um$ after the precrack. Subtracting the first crossing from the last gives 38,397 cycles in air, 12,452 for the fixed threshold and 1,391 for the scaled threshold. The traversal ratios are 3.08 and 27.60. The two definitions answer different questions, yet both give a large separation between the threshold choices over this interval.
+
+\subsection{Interpreting the agreement with the local scales}
+Of the 351 target positions in Fig.~\ref{positions}, 323 give a ratio within 5\% of $A_1$ for the scaled threshold. Only 49 lie within 5\% of $A_0$ for the fixed threshold. The first interval in Table~\ref{intervals} accounts for much of the latter difference. All targets within one burst share the same passage time. These counts describe the lengths of the affected intervals and cannot be interpreted as independent statistical observations.
+
+\section{Discussion}
+\subsection{Influence of initial conditions}
+The largest contrast arises from a constitutive choice that can be easy to overlook in implementation. If the threshold is evaluated once from the air fracture energy, only the prefactor in Eq.~\eqref{law} changes. If the threshold is recalculated from the current fracture energy, the same history is also divided by a smaller number. For the inverse-square law, these two operations account for the difference between $q^{-1/2}$ and $q^{-3/2}$ in the local cycle scale.
+
+The zero-history calculation is informative because proportional transfer builds this difference into the initial conditions. Agreement over three bursts starting without a fatigue history supports the order of magnitude of the scaled-threshold prediction for this example. The comparison is short. It cannot establish that the same relation persists as the crack leaves the refined region, or through a change in frequency or load ratio.
+
+\subsection{What steady loading can conceal}
+A test conducted entirely in hydrogen can constrain a fatigue model yet leave its response to a change of environment undetermined. With constant occupancy and no prior loading, I and R have identical arguments at every step. Once a crack has grown in air, the term $x(1/q_p-1)$ in Eq.~\eqref{gap} remains even under steady hydrogen conditions. It is largest where the preceding cycles have already accumulated substantial history.
+
+The close agreement of F and I on the first resumed cycle has a different explanation. Their difference at a common loading history involves only the new increments. With continued cycling in hydrogen, these increments can accumulate significant weight under I. The first cycle gives no basis for assuming that F and I predict the same long-term rate.
+
+\subsection{An experiment that could distinguish the transfer laws}
+Giannini et al.~\cite{giannini} studied overloads in vintage X65 steel, including an overload in air followed by fatigue in gaseous hydrogen. That sequence provides an experimental precedent for changing environment after loading. Our constant-amplitude calculation omits the overload and does not reproduce that test.
+
+To isolate the role of prior loading, grow cracks in air to the same length at different amplitudes. Keep one group in air and switch another to hydrogen, with a third group cycled in hydrogen from the outset. Record the exposure time before cycling resumes. A simulation of this test should start from a measured hydrogen inventory and use the recorded loading and gas histories.
+
+Measure the first extension and the subsequent cycles to several positions separately. Independent uptake measurements would constrain Eq.~\eqref{symmetry}. Fix the air model and transfer rule before examining the hydrogen curves. Otherwise, a fit to the mean growth rate could conceal an incorrect initial state.
+
+\subsection{Limits of the numerical evidence}
+The model represents hydrogen through loss of fracture resistance. It omits an explicit trap population, delayed adsorption on new surfaces, changes in yield stress and a direct contribution of plastic dissipation to the damage driver. The calculations isolate the threshold choice within these assumptions. They cannot determine which hydrogen mechanism dominates a particular steel.
+
+The refinements test individual settings at a fixed material length. The two radial spacings do not establish an asymptotic convergence rate. The angular check covers the switch only. The first-cycle comparison at up to 64 steps holds the archived air state fixed, whereas the four- and eight-step histories also change the preparation of that state. Varying $\ell$ would change $T_0$ in Eq.~\eqref{law} and requires an explicit choice of how to treat the threshold.
+
+The damage front can advance by several elements during one resolved cycle. A crossing of $d=0.95$ can also appear ahead of the original crack, as Fig.~\ref{contours} illustrates. Such bursts may reflect the regularisation, the damage update or the discretisation. No inference about the microscopic intermittency of cracking in steel follows from them. An independent measure of crack extension would be especially useful. In a separate X65 study, Tanaka et al.~\cite{tanaka} observed increased residual opening after a sustained load in hydrogen without detecting crack advance on the side surface. The experiment involved a hold and a different load history. Deformation alone cannot establish crack growth.
+
+The reported windows and burst intervals describe deterministic simulations. They provide no estimate of specimen variability.
+
+\section{Conclusions}
+For power-law Carrara fatigue degradation $F_p(v)=[2/(1+v)]^p$, equal local fracture resistance in air and hydrogen requires an affine relation between active histories with slope $s_{\zeta,p}=q^{\zeta+1/p}$ above $x_*(p)=2q^{-1/p}-1$. Between matched states at constant coverage the offset cancels, so scaling the fatigue threshold ($\zeta=1$) multiplies the local cycle ratio $A_{\zeta,p}=q^{-(\zeta+1/p)}$ by an additional factor $1/q$ independently of $p$. Converting this slope to a global cycle ratio requires equal mean history increments per cycle. In addition, under linear lattice transport coupled only through equilibrium Langmuir--McLean occupancy, isothermal crack-growth histories are exactly invariant under $(C_{\rm env}, E_b)\mapsto (bC_{\rm env}, E_b-\mathcal R T\ln b)$, an ambiguity that breaks transiently under nonlinear Oriani trapping~\cite{paper6} or must be resolved by independent uptake measurements.
+
+At $p=2$ and $q=0.11$, the two threshold conventions give inverse slopes of 3.02 and 27.41. For matched runs starting from zero history, the ratios of mean passage times over $100$--$250\um$ range from 3.14 to 3.16 under F and from 28.27 to 28.63 under R. With proportional transfer from an air precrack, the corresponding ratios are 3.22 and 28.66 over $100$--$450\um$; this latter calculation already contains the predicted scaling in its starting state. For the saved air state, including the finite-history offset wherever a match exists reduces the loss of crack-surface energy from 11.25\% to 0.56\% at fixed damage.
+
+The timing of a threshold change governs how strongly prior air history perturbs the first hydrogen cycles. With full air history retained and pre-saturated uptake, weighting only new increments at the reduced threshold (I) moves the outer $d=0.95$ contour by $90.91\um$ in the first cycle, whereas applying that threshold retrospectively to all preceding cycles (R) gives $207.09\um$. The separation persists at 64 load steps and across five independently grown air states ($114.8$--$116.5\um$). Removing the pre-saturation assumption ($C_0=0$ in the interior) confirms that gradual uptake does not eliminate the contrast: at $1.0$~Hz, rapid near-tip diffusion reproduces the full separation within two cycles ($90.58\um$ under I versus $205.99\um$ under R), while at $46.99$~Hz moving-boundary hydrogen feedback drives R to $229.35\um$ over five cycles while F and I stall at $13.76\um$. In every case only R connects the $d>0.95$ zone to the original crack face. A decisive experimental test of these history rules therefore requires a controlled environmental switch paired with independent measurements of hydrogen uptake and physical crack extension.
+
+\appendix
+\section{Reconstruction of the numerical comparisons}\label{audit}
+\subsection{Passage-time quadrature}
+For a window $[l,u]$, initialise the lower endpoint at $z_{-1}=l$ and update it using $z_i=\min\{u,\max(l,a_0,\ldots,a_i)\}$. The running maximum counts each position once even if the recorded tip recedes. Provided the record reaches $u$,
+\begin{equation}
+ \overline P_{l,u}=\frac{\sum_i n_i(z_i-z_{i-1})}{u-l}.\label{quad}
+\end{equation}
+Each term assigns a newly reached length to the cycle on which it was first observed. This quadrature is exact for the stored staircase. It cannot recover an unrecorded advance inside a cycle jump. The $1\um$ grid in Fig.~\ref{positions} is used only to display sensitivity to target selection.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Ratio of mean passage times under proportional transfer for five windows in micrometres. The first two columns of results have $\dk=10\ku$. The final column has $\dk=15\ku$. All use $E_b=60$~kJ/mol.}\label{robust}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Window & Fixed, 10 & Scaled, 10 & Scaled, 15\\\midrule
+50--250 & 3.277 & 28.702 & 29.398\\
+100--250 & 3.250 & 28.749 & 29.272\\
+100--450 & 3.222 & 28.656 & 28.384\\
+150--400 & 3.237 & 28.440 & 28.561\\
+200--450 & 3.215 & 28.510 & 27.977\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\subsection{Record continuity and event detection}
+The archived air trajectory beginning at cycle one contains 563 rows. The first 428 agree with the history embedded in the precrack file to within $10^{-14}$~mm in tip position. The last 135 have identical cycle indices to the start of the resumed air trajectory. Their largest tip difference is $7.48\times10^{-6}$~mm. The archived comparison uses the original air trajectory from zero history and the resumed trajectory for the air control. Table~\ref{matched} uses fresh calculations throughout. These records overlap and must not be treated as independent replicates.
+
+Burst cutoffs of 2.5, 5 and $10\um$ select identical events in the archived trajectories analysed here. Each selected pair of rows is separated by one cycle. The largest recorded number of peak passes in the primary precracked runs at $\dk=10\ku$ is 133. For the increased loading it is 192. Neither reaches the limit of 200. This check flags a possible truncation of the peak iteration but cannot assess errors made earlier in a skipped block.
+
+\subsection{Effect of omitting cycle jumps}\label{skipcheck}
+For R on the reference mesh, resolving all 540 cycles up to the first burst gives a position of $37.12\um$. With local jump limits of 0.05 and 0.025 the event occurs at cycles 518 and 523, at $32.09\um$ and $32.37\um$. Relative to the fully resolved event time, the signed differences are $-4.07\%$ and $-3.15\%$. The smaller jump limit reduces the timing error by five cycles. The position at the burst remains $4.74\um$ below the value obtained without jumps. This check covers the first burst under R only. It cannot quantify the error in later events, other history rules or the preparation of the air state.
+
+\section{Sensitivity to load-step resolution}\label{resolution}
+We restarted from the same air state at cycle 20,387. Table~\ref{timegrid} compares four, eight and sixteen equal steps in the next cycle for five treatments. Each partition contains the load maximum. Damage is still updated at that peak. Refinement changes the integration of the mechanical, transport and fatigue histories within the cycle. No extrapolation of skipped cycles enters this comparison.
+
+\begin{table}[!tb]
+\footnotesize
+\caption{Movement of the $d=0.95$ crossing in micrometres during the first resumed cycle. The last column is the absolute difference between the four-step and sixteen-step results. Extra digits show numerical differences below one element width.}\label{timegrid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Treatment & 4 steps & 8 steps & 16 steps & Difference\\\midrule
+Air & 0.00005 & 0.00014 & 0.00021 & 0.00016\\
+Proportional, fixed & 0.30893 & 0.30895 & 0.30892 & 0.00001\\
+Proportional, scaled & 0.30801 & 0.30900 & 0.30927 & 0.00126\\
+Retained, fixed & 90.72588 & 90.74947 & 90.75339 & 0.02750\\
+Retained, scaled & 207.08681 & 207.06571 & 207.05641 & 0.03040\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+The standard solver stopped at the load maximum in the sixteen-step calculation with retained history and the scaled threshold. After 60 Newton iterations, the residual norm was $8.33\times10^{-4}$, above the acceptance limit of $2.09\times10^{-4}$ for that solve. We repeated this case with up to 180 iterations when the original limit was insufficient. The acceptance test, line search and constitutive update were unchanged. Two mechanical solves required 77 and 83 iterations. Table~\ref{timegrid} uses the completed retry.
+
+The largest absolute difference between four and sixteen steps is $0.03040\um$. At these three resolutions the two proportional transfers differ by less than $0.01\um$, while retaining the air history gives much larger movements. 
+
+\subsection{Sensitivity of the accumulated history}
+With the full air history retained, we repeated the cycle at 32 and 64 steps under the same solver criteria. Over the modelled half-disc we computed
+\begin{equation}
+J_n=\int_{\Omega}(\ab_{\rm end}-\ab_{\rm start})\,\dd\Omega,
+\qquad e_n=100\frac{|J_n-J_{n/2}|}{J_n}.
+\label{jn}\end{equation}
+Here $n$ denotes steps per cycle. The integral $J_n$ measures the increase in fatigue history over the cycle. Its units follow from integration of energy per unit volume over area. We use the quadrature weights of the damage model.
+
+\begin{table}[!tb]\footnotesize
+\caption{First resumed cycle with all prior fatigue history retained. The front movement $\Delta a$ is in micrometres. The integrated history increment $J$ is in newtons. The percentage change $e$ uses the finer value of $J$ as denominator.}\label{fine}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Fixed threshold}&\multicolumn{3}{c}{Scaled threshold}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Steps & $\Delta a$ & $J$ & $e$ (\%) & $\Delta a$ & $J$ & $e$ (\%)\\\midrule
+8 & 90.7495 & 14.9041 & -- & 207.0657 & 14.3826 & --\\
+16 & 90.7534 & 14.9540 & 0.33 & 207.0564 & 15.1482 & 5.05\\
+32 & 90.7479 & 15.0244 & 0.47 & 207.0514 & 15.5102 & 2.33\\
+64 & 90.7440 & 15.0896 & 0.43 & 207.0488 & 15.6218 & 0.71\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the scaled threshold, the change in $J_n$ fell from 5.05\% between eight and sixteen steps to 2.33\% between sixteen and 32, then to 0.71\% between 32 and 64 (Table~\ref{fine}). For the fixed threshold the corresponding changes were 0.33\%, 0.47\% and 0.43\%. These small differences do not decrease monotonically in the fixed case. Between 32 and 64 steps the movement of the outer crossing changed by $0.00384\um$ for the fixed threshold and $0.00263\um$ for the scaled threshold.
+
+The four additional calculations required 400 mechanical solves. Only one exceeded 60 Newton iterations. It required 64 iterations at the peak in the 64-step scaled case. The largest final residual norm divided by the greater of one and the initial residual norm was below $10^{-9}$ across the four runs. None reached the limit of 200 staggered passes.
+
+The comparison supports the ordering of the first-cycle responses on this mesh. The integrated history is a global measure. It cannot resolve local errors near the crack or establish accuracy over many cycles. The common initial state also carries the same precracking and cycle-jump errors into every calculation.
+
+
+\subsection{Incremental weighting and the timing of the peak}
+Refining the load steps also changes how much of the new history enters the damage calculation. Let $J_n^-$ denote the integral in Eq.~\eqref{jn} evaluated just before the peak step. We compute both integrals with the unweighted energy increments of Eq.~\eqref{history}. Rule I applies the weights in Eq.~\eqref{rules} separately at each quadrature point.
+
+\begin{table}[!ht]
+\footnotesize
+\caption{Rule I in the first resumed cycle. The two history integrals are in newtons. The last two columns give movement of the outer crossing and integrated damage increase in micrometres.}\label{timei}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Steps & Peak passes & $J_n^-$ & $J_n$ & $\Delta a$ & $I_d$\\\midrule
+4 & 19 & 6.2519 & 14.8624 & 90.9058 & 116.0000\\
+8 & 17 & 12.1865 & 14.9041 & 91.0662 & 116.0153\\
+16 & 17 & 14.2568 & 14.9540 & 91.1286 & 116.0852\\
+32 & 17 & 14.8198 & 15.0245 & 91.1370 & 116.0980\\
+64 & 17 & 14.9635 & 15.0897 & 91.1359 & 116.0986\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With four steps, the history available at the peak accounts for 42.1\% of the eventual increase in unweighted history. At 64 steps the fraction rises to 99.2\% (Table~\ref{timei}). The small change in contour position therefore conceals a much larger change in the history available at the peak. With finer steps less of the rising load remains to be applied when damage is updated. This timing effect is one reason to record both quantities.
+
+The seven coupled runs with saved fields required 324 mechanical solves. The largest final scaled residual was $2.83\times10^{-8}$, below the acceptance limit of $10^{-6}$. For F and R the four-step calculations reproduced the earlier contour movements to within $10^{-6}\um$ and required the same numbers of peak passes. Across the three four-step runs, the fields of $q_p$ and the pre-peak fatigue increments were identical.
+\section{Verification of the refinement calculations}\label{gridcheck}
+The additional histories use the original quadrature, strain operators, boundary conditions, damage and diffusion routines. For the mechanical equations we assemble the residual and symmetric tangent in compiled code and solve by banded Cholesky factorisation. The earlier solver uses sparse LU factorisation. Both enforce the same displacement constraints, line search and constitutive update. The nonlinear stopping criteria are those in Appendix~\ref{resolution}.
+
+To compare the two implementations, we integrated the first three resolved cycles with each implementation, in air on the reference mesh and under R on the finer radial mesh. At the end of each cycle, including the jump after cycle three, we compared displacements, plastic strain, backstress, damage, concentration, the two histories, the threshold and the preceding driver. The largest relative Euclidean difference was below $4.62\times10^{-8}$ across the 54 field comparisons.
+
+The two new R histories also reproduce every archived cycle index and number of peak passes through $250\um$ on their respective meshes. The largest difference in recorded position is below $10^{-5}\um$ across 160 paired rows. Both implementations share the damage and transport algorithms. The comparison tests only the mechanical implementation.
+
+The air calculation with the smaller jump limit reached the original cap of 200 passes at cycle 15,238. We discarded that update and repeated the calculation with a ceiling of 800 passes, retaining the $10^{-4}$ nodal tolerance. The same peak converged in 219 passes. This was the only peak requiring more than 200 passes across the twelve histories in Table~\ref{matched}. All 17,586 mechanical solves met the scaled residual tolerance of $10^{-6}$.
+
+For each switch, we compared the three starting damage fields node by node. The fields were identical within every group, as were the concentration factors and the unweighted history increments immediately before the first peak. We then located the last crossing by interpolation between adjacent ligament nodes and checked the reported movements against the saved fields. The same integration segment contains 61 nodes on the finer radial mesh and 31 on the reference mesh.
+
+We divided the window in Table~\ref{matched} at each recorded position within it. The length-weighted mean of the midpoint passage times agrees with Eq.~\eqref{quad} to within $10^{-8}$ cycles for every history.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kingsley C. Nwokebirinwa:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\textbf{Dirk Peschka:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+The accompanying \textsf{h2fatigue-threshold} repository (\url{https://github.com/kingsleynwoke/h2fatigue-threshold}) contains both mechanical solvers, input cases, saved states, transient-ingress switch scripts, generalized-$p$ verification, and automated tests.
+\begingroup\small\raggedright
+\clearpage\begin{thebibliography}{10}
+\setlength\itemsep{6pt}\setlength\parskip{0pt}\raggedright
+\bibitem{carrara} P. Carrara, M. Ambati, R. Alessi, L. De Lorenzis. A framework to model the fatigue behavior of brittle materials based on a variational phase-field approach. \emph{Comput. Methods Appl. Mech. Eng.} 361 (2020) 112731. \doi{10.1016/j.cma.2019.112731}
+\bibitem{sere} S. Serebrinsky, E.A. Carter, M. Ortiz. A quantum-mechanically informed continuum model of hydrogen embrittlement. \emph{J. Mech. Phys. Solids} 52 (2004) 2403--2430. \doi{10.1016/j.jmps.2004.02.010}
+\bibitem{mp} E. Mart\'inez-Pa\~neda, A. Golahmar, C.F. Niordson. A phase field formulation for hydrogen assisted cracking. \emph{Comput. Methods Appl. Mech. Eng.} 342 (2018) 742--761. \doi{10.1016/j.cma.2018.07.021}
+\bibitem{gol} A. Golahmar, P.K. Kristensen, C.F. Niordson, E. Mart\'inez-Pa\~neda. A phase field model for hydrogen-assisted fatigue. \emph{Int. J. Fatigue} 154 (2022) 106521. \doi{10.1016/j.ijfatigue.2021.106521}
+\bibitem{cui} C. Cui, P. Bortot, M. Ortolani, E. Mart\'inez-Pa\~neda. Computational predictions of hydrogen-assisted fatigue crack growth. \emph{Int. J. Hydrogen Energy} 72 (2024) 315--325. \doi{10.1016/j.ijhydene.2024.05.264}
+\bibitem{yang} S. Yang, R. Darabi, E. Azinpour, A. Reis, A. de Jesus, D. Meng, S.-P. Zhu. Predicting high-cycle fatigue under hydrogen embrittlement with a coupled phase-field--diffusion model. \emph{Int. J. Fatigue} 210 (2026) 109674. \doi{10.1016/j.ijfatigue.2026.109674}
+\bibitem{anisotropy} S. Yang, R. Darabi, A. Reis, A. de Jesus, D. Meng, S.-P. Zhu. Hydrogen-assisted fatigue crack growth of pipeline steels under gaseous hydrogen pressure: A unified anisotropic phase-field model. \emph{Eur. J. Mech. A Solids} 118 (2026) 106106. \doi{10.1016/j.euromechsol.2026.106106}
+\bibitem{myhre} A.O. Myhre, D. Wan, A. Sendrowicz, V. Olden, H. Matsunaga, A. Alvaro, A. Vinogradov. Hydrogen enhanced fatigue crack growth rates in a vintage and a modern X65 pipeline steel. \emph{Int. J. Fatigue} 201 (2025) 109186. \doi{10.1016/j.ijfatigue.2025.109186}
+\newpage\bibitem{ronevich} J.A. Ronevich, B.P. Somerday, C.W. San Marchi. Effects of microstructure banding on hydrogen assisted fatigue crack growth in X65 pipeline steels. \emph{Int. J. Fatigue} 82 (2016) 497--504. \doi{10.1016/j.ijfatigue.2015.09.004}
+\bibitem{zafra} A. Zafra, G. \'Alvarez, G. Benoit, G. Henaff, E. Mart\'inez-Pa\~neda, C. Rodr\'iguez, J. Belzunce. Hydrogen-assisted fatigue crack growth: Pre-charging vs in-situ testing in gaseous environments. \emph{Mater. Sci. Eng. A} 871 (2023) 144885. \doi{10.1016/j.msea.2023.144885}
+\bibitem{drexler} E.S. Drexler, A.J. Slifka, R.L. Amaro, J.W. Sowards, M.J. Connolly, M.L. Martin, D.S. Lauria. Fatigue testing of pipeline welds and heat-affected zones in pressurized hydrogen gas. \emph{J. Res. Natl. Inst. Stand. Technol.} 124 (2019) 124008. \doi{10.6028/jres.124.008}
+\bibitem{amor} H. Amor, J.-J. Marigo, C. Maurini. Regularized formulation of the variational brittle fracture with unilateral contact: Numerical experiments. \emph{J. Mech. Phys. Solids} 57 (2009) 1209--1229. \doi{10.1016/j.jmps.2009.04.011}
+\bibitem{jump} J. Heinzmann, P. Carrara, M. Ambati, A.M. Mirzaei, L. De Lorenzis. An adaptive acceleration scheme for phase-field fatigue computations. \emph{Comput. Mech.} 77 (2026) 165--196. \doi{10.1007/s00466-024-02551-8}
+\bibitem{heister} T. Heister, M.F. Wheeler, T. Wick. A primal-dual active set method and predictor-corrector mesh adaptivity for computing fracture propagation using a phase-field approach. \emph{Comput. Methods Appl. Mech. Eng.} 290 (2015) 466--495. \doi{10.1016/j.cma.2015.03.009}
+\bibitem{giannini} L. Giannini, H. Matsunaga, S. Park, S. Tanaka, A. Alvaro. Influence of hydrogen on overload-affected fatigue crack growth in pipeline steels. \emph{Proc. 44th Int. Conf. Ocean, Offshore and Arctic Engineering}, vol. 1, ASME (2025). \doi{10.1115/OMAE2025-157508}
+\bibitem{tanaka} S. Tanaka, S. Park, B. Nyhus, A. Alvaro, V. Olden, Z. Zhang, H. Matsunaga. Peak-load hold experiments indicate hydrogen-enhanced creep-like crack-tip deformation in X65 pipeline steel at room temperature. \emph{Eng. Fract. Mech.} 345 (2026) 112563. \doi{10.1016/j.engfracmech.2026.112563}
+\bibitem{paper6} K.C. Nwokebirinwa, D. Peschka. Coupled chemo-elastoplastic phase-field modeling of frequency-dependent hydrogen-assisted fatigue crack growth in API 5L pipeline steels: mechanism decomposition and physics-derived Modified Paris' Law. Submitted to \emph{Eng. Fract. Mech.} (2026); code available at \url{https://github.com/kingsleynwoke/h2-phasefield-paris}.
+\end{thebibliography}
+\endgroup
+\end{document}

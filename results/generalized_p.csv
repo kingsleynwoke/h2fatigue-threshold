@@ -1,0 +1,4 @@
+case,p_fat,q,x_star,A0,A1,threshold_factor,min_GdR_over_GdI
+Golahmar / Paper 2 (X65 sat.),2.0,0.11,5.0302,3.0151,27.4101,9.0909,0.0121
+Paper 6 exponent at q=0.11,1.25,0.11,10.6927,5.8464,53.1488,9.0909,0.063349
+"Paper 6 X52 (5.5 MPa, theta=0.793)",1.25,0.29423,4.3221,2.661,9.0441,3.3987,0.2167

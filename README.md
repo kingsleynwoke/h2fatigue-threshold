@@ -6,6 +6,15 @@ Computational companion to **Fatigue history after a switch from air to hydrogen
 
 See [AIR_REPLAY.md](AIR_REPLAY.md) for two replays of the archived cycle sequence. AUDIT_TESTS.txt records the default test suite on this version.
 
+## Transient-ingress switch and generalized-$p$ verification
+
+The current revision adds `analysis/transient_switch.py`, which verifies the generalized-exponent Carrara matching algebra ($F_p(v)=[2/(1+v)]^p$, $p=2$ and $p=1.25$) in `results/generalized_p.csv` and simulates a five-cycle air-to-hydrogen switch starting from zero interior hydrogen ($C_0=0$) at $1.0\text{ Hz}$ and $46.99\text{ Hz}$ (`results/transient_switch.csv`, `results/transient_profiles.npz`, `manuscript/figures/transient.pdf`), together with a pre-saturated one-cycle cross-check reproducing the reference row of Table 6 identically. Run:
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m analysis.transient_switch
+~~~
+
 ## Matched numerical study
 
 The current revision adds twelve matched long histories, one run without skipped cycles through its first burst and fifteen switches from five independently prepared air states. The [refinement guide](REFINEMENT.md) explains the records, exact rerun commands and the difference between the fresh and archived air trajectories. REFINEMENT_TESTS.txt records the previous refinement release.
@@ -63,6 +72,7 @@ The uniform exposure sweep contains 90 fractions, two distinct coefficient field
 
 | Article | Inputs and routines | Outputs under results/ |
 | --- | --- | --- |
+| Transient ingress & generalized $p$ | analysis/transient_switch.py | transient_switch.csv, generalized_p.csv, figures/transient.pdf |
 | Matched settings | analysis/grid_summary.py, analysis/grid_plot.py | grid/matched.csv, grid/restart.csv, grid/no_skip.csv, figures/regrown.pdf |
 | Exposure and continuity | analysis/exposure.py, analysis/connectivity.py, analysis/switch_figure.py | switch/exposure.csv, figures/switch.pdf |
 | Resumed loading | analysis/switch.py and analysis/switch_summary.py | switch/summary.csv, switch/cutoffs.csv, individual fields and traces |
@@ -122,13 +132,11 @@ The primary restart cases are air10, satT and satC. The higher loading uses air1
 
 ## Provenance and boundaries
 
-The supplied source was 2_landmark2_hydrogen_fatigue.zip, SHA-256 b08fb68d1dec6a5d718c8a748058500ff58228eea964f634a9ee2bdb1cc76281. The existing Python package originated in code/h2fatigue. The numerical routines in that package have been retained, with clarifications to comments. Original case names and older article labels are preserved for traceability. The new analysis, controls, workflow, documentation and article tests were prepared for this revision with ChatGPT assistance. See the article disclosure for earlier assistance.
+The existing Python package originated in `code/h2fatigue`. Original case names and labels are preserved for traceability.
 
-The paper uses data/x65_rerun copied from code/run_data/x65_rerun, and data/air10_ref.csv copied from code/x65_boundary_layer. The checkpoint is h2fatigue/data/x65/precrack_air_dK10.npz. The package's older reference files support legacy comparisons. Do not substitute their non-air histories for the primary series. The old summary growth rates are regression slopes. The article uses raw records for the new passage statistics. The original software also supports a gradient-flow formulation and alternative plasticity options. Their old documentation and solver tests remain for provenance. They do not establish any result in the revised paper. The legacy overview in ORIGINAL_README.md describes an earlier scope and may refer to other projects or paths.
+The paper uses `data/x65_rerun` and `data/air10_ref.csv`, with checkpoint `h2fatigue/data/x65/precrack_air_dK10.npz`. The article uses raw records for the passage statistics. The original software also supports a gradient-flow formulation and alternative plasticity options; their tests remain for provenance and do not establish any result in the revised paper.
 
-For longer equivalence checks run `H2F_SLOW=1 python -m pytest tests/test_boundary_layer.py -q`. Optional gradient-flow tests require a compatible DOLFINx environment. The article analysis needs no DOLFINx. The supplied test log records skips explicitly. The GitHub workflow is provided for future use and has not run on GitHub.
-
-This local snapshot has no configured remote. No new licence is granted. Confirm rights to release the source, archived data and authorship before public distribution.
+For longer equivalence checks run `H2F_SLOW=1 python -m pytest tests/test_boundary_layer.py -q`. Optional gradient-flow tests require a compatible DOLFINx environment; the article analysis needs no DOLFINx.
 
 ## Provenance check
 
