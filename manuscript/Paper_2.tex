@@ -439,7 +439,7 @@ With the fixed threshold and retained history, 20 peak passes move the outermost
 
 With the scaled threshold and retained history, the peak iteration converges in 85 passes. The crossing reaches $240.367\um$, an advance of $207.09\um$. Here the coupled response is close to the frozen advance of $207.06\um$. Thus the frozen solve identifies the larger initial response in the scaled case, but it does not predict the size of the redistribution effect for the fixed threshold. Both retained-history advances exceed the $5\um$ event criterion on the very first cycle. Under proportional transfer neither does.
 
-None of these transfers represents the gradual ingress of gas into an initially hydrogen-free specimen; the specified hydrogen concentration is already present throughout the domain when the coupled step starts. Section~\ref{transient} removes that idealisation by starting from $C_0=0$ in the interior at two loading frequencies.
+None of these transfers represents the gradual ingress of gas into an initially hydrogen-free specimen; the specified hydrogen concentration is already present throughout the domain when the coupled step starts. Section~\ref{sectransient} removes that idealisation by starting from $C_0=0$ in the interior at two loading frequencies.
 
 \subsection{Damage contours and crack continuity}\label{contour}
 A first check on the meaning of the reported tip is to examine the ligament before any restart. In the stored air state, damage at positions 0, 10, 20 and $30\um$ is 0.185, 0.658, 0.99996 and 1.000, respectively. The portion of the ligament above 0.95 is separated from the original crack origin along this line. The crossing at $33.28\um$ locates the forward edge of a highly damaged zone. This observation alone cannot establish a connected traction-free crack of that length.
@@ -509,7 +509,7 @@ The fresh reference calculation reaches $32.73\um$ before the switch, compared w
 
 The separation also appears in the fields (Fig.~\ref{regrown}). Across all five settings, $I_d$ under R exceeds that under I by at least $103.9\um$. For every setting and cutoff examined, R moves the contour at least $67.5\um$ farther than I. At $d=0.95$ an edge path connects the outer zone to the original face under R in every case. On the finer radial mesh the minimum damage along the best edge path is 0.9503, only slightly above the cutoff. Under F and I the maximum damage on the face never exceeds 0.536.
 
-\subsection{Transient hydrogen ingress from a hydrogen-free interior}\label{transient}
+\subsection{Transient hydrogen ingress from a hydrogen-free interior}\label{sectransient}
 All switches above impose unit normalised concentration throughout the ligament before the first hydrogen load step. To test whether gradual uptake eliminates or merely delays the separation between F, I and R, we restart from the freshly prepared reference air state (cycle 20,387, tip $32.73\um$) with $C=0$ everywhere in the interior and enforce $C=C_{\rm env}\exp(\beta\sigma_h)$ only on the crack face, outer arc and active broken boundary ($d>0.95$). We integrate five resolved cycles without cycle jumps at two frequencies: the baseline $f=46.99$~Hz ($fw^2/D=0.37$) and the gaseous-test frequency $f=1.0$~Hz ($fw^2/D=0.00787$, matching Ref.~\cite{ronevich,zafra}). As a solver check, the pre-saturated $C_0=1$ one-cycle benchmark reproduces the reference row of Table~\ref{resumemesh} identically ($91.02$, $91.21$ and $205.99\um$ for F, I and R).
 
 \begin{table}[!tb]
