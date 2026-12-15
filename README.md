@@ -1,6 +1,12 @@
 # h2fatigue-threshold
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/h2fatigue-threshold/blob/main/notebooks/colab_runner.ipynb)
+
 Computational companion to **Fatigue history after a switch from air to hydrogen in phase-field models of fracture**. This standalone repository belongs to Paper 2 in the numbered research archive. It contains no inspection-interval estimator, pipeline operating recommendation or fitted Paris law. The numerical results are research calculations. They have no qualification for service-life decisions.
+
+## Run in Google Colab
+
+Click the **Open in Colab** badge above to launch [notebooks/colab_runner.ipynb](notebooks/colab_runner.ipynb) directly in Google Colab (pure NumPy/SciPy — no FEniCSx/DOLFINx installation required). It visualizes the 2D polar B-bar Q4 mesh ($h=10\text{ }\mu\text{m}$ and $h=\ell/5=4\text{ }\mu\text{m}$), runs the test suite, and reproduces every study and figure.
 
 ## Air checkpoint audit
 
