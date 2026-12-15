@@ -1,0 +1,4 @@
+h_um,h_over_ell,mode,start_um,advance_um,integral_um,passes,edge_level,face_max
+4.0,0.2,fixed,31.074,91.444,119.961,10,0.3628,0.3628
+4.0,0.2,increment,31.074,91.475,119.986,10,0.3628,0.3628
+4.0,0.2,current,31.074,209.684,223.307,86,0.9507,1.0

@@ -6,13 +6,20 @@ Computational companion to **Fatigue history after a switch from air to hydrogen
 
 See [AIR_REPLAY.md](AIR_REPLAY.md) for two replays of the archived cycle sequence. AUDIT_TESTS.txt records the default test suite on this version.
 
-## Transient-ingress switch and generalized-$p$ verification
+## Transient-ingress switch, generalized-$p$ verification, and Reviewer-2 robustness studies
 
-The current revision adds `analysis/transient_switch.py`, which verifies the generalized-exponent Carrara matching algebra ($F_p(v)=[2/(1+v)]^p$, $p=2$ and $p=1.25$) in `results/generalized_p.csv` and simulates a five-cycle air-to-hydrogen switch starting from zero interior hydrogen ($C_0=0$) at $1.0\text{ Hz}$ and $46.99\text{ Hz}$ (`results/transient_switch.csv`, `results/transient_profiles.npz`, `manuscript/figures/transient.pdf`), together with a pre-saturated one-cycle cross-check reproducing the reference row of Table 6 identically. Run:
+The current revision adds:
+- `analysis/transient_switch.py`: verifies the generalized-exponent Carrara matching algebra ($F_p(v)=[2/(1+v)]^p$, $p=2$ and $p=1.25$) in `results/generalized_p.csv` and simulates a five-cycle air-to-hydrogen switch starting from zero interior hydrogen ($C_0=0$) at $1.0\text{ Hz}$ and $46.99\text{ Hz}$ (`results/transient_switch.csv`, `results/transient_profiles.npz`, `manuscript/figures/transient.pdf`), together with a pre-saturated one-cycle cross-check reproducing the reference row of Table 6 identically.
+- `analysis/r2_studies.py`: runs (i) the strict face-connected moving-boundary hydrogen BC check at $1.0\text{ Hz}$ and $46.99\text{ Hz}$ (`results/r2_connected_bc.csv`), (ii) partial-coverage one-cycle switches at $E_b=35, 40, 45\text{ kJ/mol}$ (`results/r2_partial_coverage.csv`), and (iii) long-term multi-burst post-switch trajectories of F, I, and R from the retained reference air precrack without proportional rescaling (`results/r2_long_fir.csv`, `results/r2_long_summary.csv`, `manuscript/figures/r2_lifecycle.pdf`).
+- `analysis/r2_mesh4.py`: grows an independent air precrack to cycle 20,387 at the standard phase-field resolution $h=\ell/5=4\text{ }\mu\text{m}$ (8,640 quadrilaterals) and performs the one-cycle coupled switch for F, I, and R (`results/r2_mesh4.csv`).
+
+Run:
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m analysis.transient_switch
+python -m analysis.r2_studies
+python -m analysis.r2_mesh4
 ~~~
 
 ## Matched numerical study
@@ -73,6 +80,8 @@ The uniform exposure sweep contains 90 fractions, two distinct coefficient field
 | Article | Inputs and routines | Outputs under results/ |
 | --- | --- | --- |
 | Transient ingress & generalized $p$ | analysis/transient_switch.py | transient_switch.csv, generalized_p.csv, figures/transient.pdf |
+| Face-connected BC, partial coverage & post-switch lifecycle | analysis/r2_studies.py | r2_connected_bc.csv, r2_partial_coverage.csv, r2_long_fir.csv, r2_long_summary.csv, figures/r2_lifecycle.pdf |
+| Standard $h=\ell/5=4\text{ }\mu\text{m}$ mesh check | analysis/r2_mesh4.py | r2_mesh4.csv |
 | Matched settings | analysis/grid_summary.py, analysis/grid_plot.py | grid/matched.csv, grid/restart.csv, grid/no_skip.csv, figures/regrown.pdf |
 | Exposure and continuity | analysis/exposure.py, analysis/connectivity.py, analysis/switch_figure.py | switch/exposure.csv, figures/switch.pdf |
 | Resumed loading | analysis/switch.py and analysis/switch_summary.py | switch/summary.csv, switch/cutoffs.csv, individual fields and traces |
