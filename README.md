@@ -1,3 +1,5 @@
+> **Archived version.** Kept as a record of the earlier paper. The paper is being revised. Its results come from simulations only and still need an experiment that switches from air to hydrogen. See the [main branch](https://github.com/kingsleynwoke/h2fatigue-threshold).
+
 # h2fatigue-threshold
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/h2fatigue-threshold/blob/main/notebooks/colab_runner.ipynb)
